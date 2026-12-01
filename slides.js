@@ -1,4 +1,4 @@
-/* NeuroPathways Lab · slide selector
+/* Sectional Brain Atlas · slide selector
    A flat row (axis "x") or column (axis "y") of section images. Scrolling selects one slide at a
    time: the selected slide grows to full size while the others shrink and fade with distance.
 
@@ -29,6 +29,11 @@ window.initSlideScroller = function initSlideScroller(cfg) {
       <span class="slide-num">${pad(i + 1)}/${pad(n)}</span>
     </figure>`).join('');
   const slides = [...stage.querySelectorAll('.slide')];
+
+  // Per-slice image scale (cfg.imageScale[i], default 1) for source images taken at a different
+  // magnification. Applied to the photo, its region overlays and the fallback drawing.
+  const imgScale = i => (cfg.imageScale && cfg.imageScale[i]) || 1;
+  slides.forEach((s, i) => { if (imgScale(i) !== 1) s.style.setProperty('--img-scale', imgScale(i)); });
 
   /* ---------- "Go to" box (bottom right of the stage): type a slice number, press Enter ---------- */
   {
@@ -619,8 +624,9 @@ window.initSlideScroller = function initSlideScroller(cfg) {
           l.className = 'part-label';
           l.textContent = text;
           const bx = e.box || { x: 0.35, y: 0.06, w: 0.3, h: 0 };
-          l.style.left = `${((bx.x + bx.w / 2) * 100).toFixed(2)}%`;
-          l.style.top = `${(bx.y * 100).toFixed(2)}%`;
+          const f = imgScale(i);   // the image is shrunk around the slide centre, so move the label with it
+          l.style.left = `${(50 + ((bx.x + bx.w / 2) * 100 - 50) * f).toFixed(2)}%`;
+          l.style.top = `${(50 + (bx.y * 100 - 50) * f).toFixed(2)}%`;
           s.appendChild(l);
         }
       });

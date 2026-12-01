@@ -1,4 +1,4 @@
-/* NeuroPathways Lab · sagittal / coronal horizontal track
+/* Sectional Brain Atlas · sagittal / coronal horizontal track
    Desktop: the shell pins to the viewport and vertical scrolling glides the track sideways
             (eased with a lerp, soft-snapping to the nearest section when you stop).
    Small or short screens: native swipe / drag with scroll-snap. */

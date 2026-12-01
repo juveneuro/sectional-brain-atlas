@@ -1,4 +1,4 @@
-/* NeuroPathways Lab · coronal plane
+/* Sectional Brain Atlas · coronal plane
    A flat horizontal row of the 24 UBC coronal slices (front → back). */
 (() => {
   const N = 24;

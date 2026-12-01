@@ -1,4 +1,4 @@
-/* NeuroPathways Lab · pinned info panel
+/* Sectional Brain Atlas · pinned info panel
    Cross-fades images, swaps title/caption smoothly and drives the counter + progress bar.
    Used by scroll.js (sagittal / coronal) and horizontal.js. */
 window.createInfoPanel = function createInfoPanel({ total, onPrev, onNext }) {

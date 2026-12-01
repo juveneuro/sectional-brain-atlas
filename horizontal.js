@@ -1,4 +1,4 @@
-/* NeuroPathways Lab · horizontal plane
+/* Sectional Brain Atlas · horizontal plane
    Left pane: a side view of the brain with a horizontal cutting line, next to a column of the
    20 UBC horizontal slices (h1 = top of the brain → h20 = brainstem / cerebellum).
    Scrolling moves the cut down and enlarges the slice at that level. */
@@ -33,6 +33,8 @@
     axis: () => 'x',
     layout: 'open',         // whole brain runs top -> bottom and opens at the current slice
     stack: 'tilt',
+    // UBC photographed the lower levels closer up; shrink h15-h20 to roughly match the rest
+    imageScale: Array.from({ length: N }, (_, i) => (i >= 14 ? 0.5 : 1)),
     stepScale: 2,           // scrolling per slice (x the original); the animation itself is unchanged
     hold: 0.65,             // 65% of each step holds the slice open, 35% moves on
     thumbs: Array.from({ length: N }, (_, i) =>

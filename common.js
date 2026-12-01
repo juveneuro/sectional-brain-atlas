@@ -1,4 +1,4 @@
-/* NeuroPathways Lab · shared page behaviour (nav pill, entrance reveals, card spotlight) */
+/* Sectional Brain Atlas · shared page behaviour (nav pill, entrance reveals, card spotlight) */
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

@@ -1,4 +1,4 @@
-NeuroPathways Lab
+Sectional Brain Atlas
 ==================
 
 This folder contains the current static website prototype.

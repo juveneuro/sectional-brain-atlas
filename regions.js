@@ -1,4 +1,4 @@
-/* NeuroPathways Lab · region picker
+/* Sectional Brain Atlas · region picker
    Right-hand panel lists every region found in the plane's UBC slices (once each, in order of
    first appearance). Selecting one highlights it on every slide that contains it, fades the rest,
    shows a Wikimedia Commons image of the region and fills the three source cards with notes.

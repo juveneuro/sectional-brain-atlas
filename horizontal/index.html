@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Horizontal plane · NeuroPathways Lab</title>
+  <title>Horizontal plane · Sectional Brain Atlas</title>
   <meta name="description" content="Follow pathways down through 20 horizontal sections.">
   <meta name="theme-color" content="#ffffff">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,8 +20,8 @@
 <main class="app">
   <header>
     <a class="brand" href="../index.html">
-      <div class="mark">⌁</div>
-      <div><strong>NeuroPathways</strong><span>Interactive neuroanatomy atlas</span></div>
+      <div class="mark"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg></div>
+      <div><strong>Sectional Brain Atlas</strong><span>Interactive neuroanatomy</span></div>
     </a>
     <div class="top">Horizontal plane</div>
   </header>
@@ -31,14 +31,15 @@
     <a href="../coronal/index.html">Coronal</a>
     <a class="active" href="index.html" aria-current="page">Horizontal</a>
     <a href="../sagittal/index.html">Sagittal<span class="soon">Soon</span></a>
+    <a href="../pathways/index.html">Pathways<span class="soon">Soon</span></a>
     <a href="../about/index.html">About</a>
   </nav>
 
   <section class="hero">
     <div>
-      <div class="eyebrow">Plane 02 · Axial view</div>
-      <h1>Follow the<br><em>pathway down.</em></h1>
-      <p>Scroll down and the cutting line moves from the top of the brain to the brainstem. The slice at that level grows out of the stack. Pathways are one tap away.</p>
+      <div class="eyebrow">Plane 02 · Axial plane</div>
+      <h1>Horizontal<br><em>view</em></h1>
+      <p>20 horizontal sections, top to bottom. Scroll through them, or pick a structure from the region list to highlight it on every section.</p>
     </div>
     <div class="hero-note">
       <strong>Horizontal atlas</strong>
@@ -59,6 +60,13 @@
       <div class="scrolling-area slide-area">
         <div id="sectionsPane" class="view-pane cut-layout">
           <div id="stage" class="slide-stage" aria-roledescription="carousel" aria-label="Horizontal slices"></div>
+          <div class="v-rail" aria-label="Slice indicator">
+            <div id="ticks" class="track-ticks"></div>
+            <div class="v-rail-nav">
+              <button id="panelPrev" class="icon-btn" type="button" aria-label="Previous level">↑</button>
+              <button id="panelNext" class="icon-btn" type="button" aria-label="Next level">↓</button>
+            </div>
+          </div>
         </div>
         <div id="pathwaysPane" class="view-pane" hidden>
           <div id="pathwayPicker" class="pathway-list"></div>
@@ -76,13 +84,8 @@
         <div id="imageCredit" class="image-credit" hidden></div>
         <div class="panel-meta">
           <span id="panelCount" class="panel-count"><b>01</b> / 20</span>
-          <div class="panel-nav">
-            <button id="panelPrev" class="icon-btn" type="button" aria-label="Previous level">↑</button>
-            <button id="panelNext" class="icon-btn" type="button" aria-label="Next level">↓</button>
-          </div>
         </div>
         <div class="panel-progress"><span id="panelBar"></span></div>
-        <div class="panel-ticks"><div id="ticks" class="track-ticks"></div></div>
         <div class="panel-text">
           <h2 id="storyTitle">Horizontal slice 01</h2>
           <div id="storyCaption" class="info-caption"></div>
@@ -100,7 +103,7 @@
   </section>
 
   <footer>
-    <span>NeuroPathways Lab v0.8 (trial 3) · Dr. Min-Seok Kim</span>
+    <span>Sectional Brain Atlas v0.9 · Dr. Min-Seok Kim</span>
     <span class="credit">Section images and region outlines: <a href="https://www.neuroanatomy.ca/" target="_blank" rel="noopener">UBC Neuroanatomy</a> (Krebs &amp; Fejtek), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></span>
     <a href="../about/index.html">About &amp; credits</a>
   </footer>

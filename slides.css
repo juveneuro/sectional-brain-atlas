@@ -126,6 +126,9 @@
   .slide-stage.is-open.open-y { height: clamp(460px, 140vw, 700px); }
 }
 
+/* Per-slice image scale (set by slides.js as --img-scale for images at a different magnification) */
+.slide > img, .slide .ovl, .slide .slide-fallback { transform: scale(var(--img-scale, 1)); transform-origin: 50% 50%; }
+
 /* "Go to" box, bottom right of the stage */
 .slide-goto {
   position: absolute;
