@@ -123,7 +123,8 @@
 .slide-stage.is-open .slide { will-change: transform, filter; backface-visibility: hidden; }
 @media (max-width: 1000px) {
   .slide-stage.is-open.open-x { height: clamp(320px, 80vw, 520px); }
-  .slide-stage.is-open.open-y { height: clamp(460px, 140vw, 700px); }
+  /* shorter on phones so there is room above/below it to scroll the page (swipes on it change slices) */
+  .slide-stage.is-open.open-y { height: clamp(400px, 118vw, 600px); }
 }
 
 /* Per-slice image scale (set by slides.js as --img-scale for images at a different magnification) */

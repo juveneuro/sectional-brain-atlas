@@ -350,7 +350,7 @@ window.initSlideScroller = function initSlideScroller(cfg) {
     } else {
       wrap.style.height = '';
       if (hint) {
-        hint.textContent = axis === 'x' ? 'Swipe or drag sideways' : 'Drag to select a slide';
+        hint.textContent = axis === 'x' ? 'Swipe or drag sideways' : 'Swipe up or down on the slices';
         hint.classList.toggle('sideways', axis === 'x');
       }
     }

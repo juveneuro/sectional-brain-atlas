@@ -16,7 +16,9 @@
     titles: Array.from({ length: N }, (_, i) => `Horizontal slice ${pad(i + 1)}`),
     captions: Array.from({ length: N }, () => 'UBC Neuroanatomy image connected for this section.'),
     fallbackSvg: document.querySelector('#storyFallback svg').outerHTML,
-    axis: () => 'x',
+    // phones/tablets (not pinned): the brain runs top -> bottom, so swipe up/down to change slices;
+    // desktop keeps 'x' (page scroll drives the slices there, sideways trackpad swipes also work)
+    axis: () => (window.innerWidth <= 1000 ? 'y' : 'x'),
     layout: 'open',         // whole brain runs top -> bottom and opens at the current slice
     stack: 'tilt',
     // UBC photographed the lower levels closer up; shrink h15-h20 to roughly match the rest
