@@ -59,7 +59,7 @@ window.initRegionPicker = function initRegionPicker({ plane, prefix, scroller, b
       const text = note ? note[src.key] : '';
       const preview = r ? (text || 'No note yet for this region.') : 'Select a region to see notes.';
       const body = r
-        ? `${text ? `<p>${esc(text)}</p>` : ''}<a href="${src.link(r)}" target="_blank" rel="noopener">${src.linkText} ↗</a><span class="note-src">Short note written for this site.</span>`
+        ? `${text ? `<p>${esc(text)}</p>` : ''}<a href="${src.link(r)}" target="_blank" rel="noopener">${src.linkText} ↗</a>`
         : 'Choose a region from the list above. A short note and a link to the source will appear here.';
       return `<details class="source-card" data-key="${src.key}"${openState[src.key] ? ' open' : ''}>
         <summary>${src.name}<span class="source-preview">${esc(preview)}</span></summary>

@@ -15,6 +15,10 @@
     captions: Array.from({ length: N }, () => 'UBC Neuroanatomy image connected for this section.'),
     fallbackSvg: document.querySelector('#storyFallback svg').outerHTML,
     axis: () => 'x',
+    layout: 'open',         // whole brain runs left -> right and opens at the current slice
+    stack: 'row',
+    stepScale: 2,           // scrolling per slice (x the original); the animation itself is unchanged
+    hold: 0.65,             // 65% of each step holds the slice open, 35% moves on
     pinnedHint: 'Scroll to move through the slices'
   });
 

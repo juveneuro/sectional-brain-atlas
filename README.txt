@@ -8,26 +8,29 @@ Open locally:
   An internet connection is still needed for the UBC and Wikimedia images.
 - Or serve it: open a terminal here, run  python -m http.server 8000 , visit http://localhost:8000
 
-Pages:
+Pages (menu order: Home, Coronal, Horizontal, Sagittal, About):
 - index.html       Home
-- about/           About & credits: purpose, how to use, UBC (CC BY-NC-SA 4.0) and Wikimedia credits
-- sagittal/        Sagittal plane: "coming soon" page (no labelled sagittal sections yet)
-- coronal/         Coronal plane: flat row of the 24 UBC slices; scrolling selects and enlarges one at a time.
-                   A small orientation inset (c{n}thumb.png) shows where the slice sits in the whole brain.
-- horizontal/      Horizontal plane: UBC orientation thumbnail (h{n}thumb.png, cut line on the whole brain)
-                   next to a column of the 20 UBC slices (h1 = top, h20 = brainstem); pathway toggle
+- coronal/         Plane 01. The 24 UBC slices form a "whole brain" running left -> right that opens at
+                   the current slice. Orientation inset (c{n}thumb.png) in the top-left corner.
+- horizontal/      Plane 02. The 20 UBC slices form a "whole brain" running top -> bottom (h1 = top,
+                   h20 = brainstem) that opens at the current slice. Orientation inset; pathway toggle.
+- sagittal/        Plane 03. "Coming soon" page (no labelled sagittal sections yet)
+- about/           About & credits: author, purpose, how to use, UBC (CC BY-NC-SA 4.0) and Wikimedia credits
 
 Main files:
 - styles.css       Shared tokens, header/nav, hero, cards, entrance animation, reduced-motion rules
 - layout.css       Two-column layout, pinned info panel, image cross-fade, source cards
 - scroll.css       Scroll shell, horizontal slide track, pinned mode, progress ticks
 - horizontal.css   Horizontal-plane section stack, view toggle, pathway list
-- common.js        Nav pill, staggered reveals, card spotlight (all pages)
+- common.js        Top menu pill, floating side menu (desktop), bottom navigation bar (narrow screens),
+                   staggered reveals, card spotlight (all pages)
 - panel.js         Info panel: image cross-fade, title swap, counter, progress bar
-- slides.css       Slide selector (image + number only)
-- slides.js        Shared slide selector: pinning, easing, enlarge-on-select, drag, ticks, keys
-- coronal.js       Coronal page setup (row of slides)
-- horizontal.js    Horizontal page setup (side-view cut + column of slides) and pathway toggle
+- slides.css       Slide stage: slice label, "Go to" input field, layout-specific rules
+- slides.js        Shared slide engine. Layouts: 'row' (original), 'stack' (trial 1), 'open' (current:
+                   whole brain that opens at the current slice). Pinning, easing, sticky scroll steps,
+                   click / tick / "Go to" glide, drag, keys, region highlight hooks
+- coronal.js       Coronal page setup (layout 'open', axis left -> right)
+- horizontal.js    Horizontal page setup (layout 'open', axis top -> bottom) and pathway toggle
 - scroll.js        Former sagittal text-slide track (not loaded now; kept for when sagittal images exist)
 - regions.js       Region picker: list in the right panel, one-at-a-time highlight on every slice,
                    Wikimedia Commons image + credit, Wikipedia / Radiopaedia / StatPearls notes
@@ -47,15 +50,18 @@ Region highlights:
     node tools/build-images.js      Wikimedia Commons images and credits
   Edit site/data/region-notes.js by hand to change the notes or the Wikipedia article used.
 
-How the scroll motion works:
-- Desktop (wider than 1000px, at least 620px tall): the section block pins to the screen and
-  normal vertical scrolling moves the track sideways. Movement is eased every frame and softly
-  snaps to the nearest section when scrolling stops. Drag, sideways trackpad swipes, the tick bar,
-  the arrow buttons and the left/right arrow keys also work.
-- Smaller screens: native swipe with scroll-snap, plus the same ticks and buttons.
-- prefers-reduced-motion turns off the easing, parallax and pinning.
-- Tuning (slides.js): "step" = pixels of scroll per slide, 0.12 = easing strength,
-  S1 / S2 = how small the neighbouring / distant slides get, GAP = space between slides.
+How the scroll motion works ("open" layout):
+- Desktop (wider than 1000px, at least 620px tall): the section block pins to the screen and page
+  scroll moves through the brain. The current slice stays at the centre; the brain slides past it.
+- Sticky steps: ~65% of each slice's scroll holds it still, ~35% moves to the next (cfg.hold).
+- Layering (z-index) follows the brain from slice 1, so a leaving slice slides under the one before it.
+- Clicking a slice, a tick, or using the "Go to" field glides straight to that slice (0.4-0.9 s).
+- Each side of the brain is squeezed as needed so the first and last slices stay in view.
+- Smaller screens: swipe / drag, the same ticks, buttons and "Go to" field.
+- prefers-reduced-motion turns off the easing and pinning.
+- Tuning: coronal.js / horizontal.js -> stepScale (scroll per slice), hold;
+  slides.js OPEN -> tilt, sStack / sNear (sizes), satStack / satNear (saturation), nearToStack;
+  measureOpen -> current-slice size (40% of the stage).
 
 Unused legacy files: plane.js and vertical.js are not loaded by any page.
 

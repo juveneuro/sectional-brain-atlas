@@ -26,9 +26,35 @@ window.initSlideScroller = function initSlideScroller(cfg) {
     <figure class="slide" data-i="${i}" aria-label="${cfg.titles[i]}">
       <img alt="${cfg.titles[i]}" decoding="async" draggable="false">
       <div class="slide-fallback">${cfg.fallbackSvg || ''}</div>
-      <span class="slide-num">${pad(i + 1)}</span>
+      <span class="slide-num">${pad(i + 1)}/${pad(n)}</span>
     </figure>`).join('');
   const slides = [...stage.querySelectorAll('.slide')];
+
+  /* ---------- "Go to" box (bottom right of the stage): type a slice number, press Enter ---------- */
+  {
+    const form = document.createElement('form');
+    form.className = 'slide-goto';
+    form.noValidate = true;
+    const inputId = `${stage.id}-goto`;
+    form.innerHTML = `<label for="${inputId}">Go to</label>` +
+      `<input id="${inputId}" type="number" inputmode="numeric" min="1" max="${n}" step="1" placeholder="1–${n}" autocomplete="off">` +
+      `<button type="submit" aria-label="Go to slice">↵</button>`;
+    stage.appendChild(form);
+    const input = form.querySelector('input');
+    form.addEventListener('pointerdown', e => e.stopPropagation());   // don't start a drag on the stage
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const v = parseInt(input.value, 10);
+      if (!Number.isFinite(v)) {
+        form.classList.remove('invalid'); void form.offsetWidth; form.classList.add('invalid');
+        return;
+      }
+      const i = Math.max(1, Math.min(n, v)) - 1;
+      input.value = String(i + 1);
+      (isOpen ? directJump : go)(i);
+    });
+    input.addEventListener('input', () => form.classList.remove('invalid'));
+  }
   const imgs = slides.map(s => s.querySelector('img'));
 
   /* ---------- Orientation thumbnail (where this slice sits in the whole brain) ---------- */
@@ -101,10 +127,199 @@ window.initSlideScroller = function initSlideScroller(cfg) {
   const wrapTop = () => wrap.getBoundingClientRect().top + window.scrollY;
   const jumpTo = y => window.scrollTo({ top: y, behavior: 'instant' });
 
+  /* ---------- Stack layout ("whole brain"): all slices piled, the current one pulled out ----------
+     cfg.layout = 'stack'; cfg.stack = 'angled' (coronal, receding front -> back)
+                                     | 'tilt'   (horizontal, tilted plates, top -> bottom) */
+  const isStack = cfg.layout === 'stack';
+  let zones = null;
+  if (isStack) stage.classList.add('is-stack', `stack-${cfg.stack || 'angled'}`);
+
+  /* ---------- Open layout ("whole brain opens at the current slice") ----------
+     cfg.layout = 'open'; cfg.stack = 'row' (coronal: brain runs left -> right, parts sideways)
+                                    | 'tilt' (horizontal: brain runs top -> bottom, parts vertically)
+     The current slice stays at the centre of the stage. The rest of the brain is a compact, tilted,
+     slightly desaturated stack that slides past it; the slices just before/after are one-third tilted. */
+  const isOpen = cfg.layout === 'open';
+  const openAxis = cfg.stack === 'tilt' ? 'y' : 'x';
+  if (isOpen) stage.classList.add('is-open', `open-${openAxis}`);
+  let openAmt = 1;           // 0 = brain closed, 1 = fully opened at the current slice
+  let jumpState = null;      // click-to-jump: one smooth glide from the current slice to the clicked one
+
+  const OPEN = {
+    tilt: openAxis === 'x' ? 16 : 40,   // degrees, rest of the brain (horizontal was 58)
+    sStack: 0.55,                        // scale of the rest of the brain
+    sNear: 0.7,                          // scale of the slices just before/after
+    satStack: 0.8, satNear: 0.9,         // colour saturation
+    nearToStack: 0.1                     // gap between a neighbour and the stack (fraction of the opening)
+  };
+
+  function measureOpen() {
+    // the current slice is sized to about 40% of the stage along the brain's axis
+    if (openAxis === 'x') {
+      const w = Math.min(stageW * 0.4, stageH * 0.86 * aspect);
+      box = { w, h: w / aspect };
+    } else {
+      const h = Math.min(stageH * 0.4, stageW * 0.7 / aspect);
+      box = { w: h * aspect, h };
+    }
+  }
+
+  const smooth01 = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  function paintOpen() {
+    const len = openAxis === 'x' ? box.w : box.h;
+    const rad = Math.PI / 180;
+    const cosStack = Math.cos(OPEN.tilt * rad), cosNear = Math.cos(OPEN.tilt / 3 * rad);
+    const spBase = len * OPEN.sStack * 0.075;                 // normal (uncompressed) spacing in the brain
+    // The opening: wide enough that the slices either side never overlap the current slice
+    // (half of the current + half of a tilted neighbour + a few px). Because nothing covers the
+    // current slice, plain 1-first layering can be used everywhere.
+    const C = (len * (0.5 + 0.5 * OPEN.sNear * cosNear) + 10) * openAmt;
+    const B2 = OPEN.nearToStack;
+    const bump = new Array(n - 1), fL = new Array(n - 1);
+    let sumL = 0, sumR = 0;
+    for (let k = 0; k < n - 1; k++) {
+      const dg = Math.abs(k + 0.5 - current);
+      bump[k] = dg <= 0.5 ? 1 : dg < 1.5 ? lerp(1, B2, dg - 0.5) : dg < 2.5 ? B2 * (2.5 - dg) : 0;
+      fL[k] = Math.max(0, Math.min(1, current - k));      // share of this gap on the "before" side
+      sumL += bump[k] * fL[k];
+      sumR += bump[k] * (1 - fL[k]);
+    }
+    // Squeeze each side's stack so the first and last slices stay inside the stage
+    const half = (openAxis === 'x' ? stageW : stageH) / 2;
+    const reach = half - (len * OPEN.sStack * cosStack) / 2 - 6;   // room from the centre to the edge
+    const cntL = current, cntR = n - 1 - current;
+    const spL = cntL > 0.001 ? Math.max(0, Math.min(spBase, (reach - C * sumL) / cntL)) : spBase;
+    const spR = cntR > 0.001 ? Math.max(0, Math.min(spBase, (reach - C * sumR) / cntR)) : spBase;
+    // positions along the brain
+    const pos = new Array(n);
+    pos[0] = 0;
+    for (let k = 0; k < n - 1; k++) {
+      pos[k + 1] = pos[k] + spL * fL[k] + spR * (1 - fL[k]) + C * bump[k];
+    }
+    const lo = Math.max(0, Math.min(n - 1, Math.floor(current)));
+    const hi = Math.min(n - 1, lo + 1);
+    const focus = pos[lo] + (pos[hi] - pos[lo]) * (current - lo);
+    const cx = stageW / 2, cy = stageH / 2;
+    const persp = Math.round(box.w * 2.6);
+
+    for (let i = 0; i < n; i++) {
+      const s = slides[i];
+      const d = i - current, ad = Math.abs(d);
+      let sc = ad <= 1 ? lerp(1, OPEN.sNear, ad) : ad < 2 ? lerp(OPEN.sNear, OPEN.sStack, ad - 1) : OPEN.sStack;
+      let rot = ad <= 1 ? (OPEN.tilt / 3) * ad : ad < 2 ? lerp(OPEN.tilt / 3, OPEN.tilt, ad - 1) : OPEN.tilt;
+      let sat = ad <= 1 ? lerp(1, OPEN.satNear, ad) : ad < 2 ? lerp(OPEN.satNear, OPEN.satStack, ad - 1) : OPEN.satStack;
+      // closed brain = every slice like the rest of the stack
+      sc = lerp(OPEN.sStack, sc, openAmt);
+      rot = lerp(OPEN.tilt, rot, openAmt);
+      sat = lerp(OPEN.satStack, sat, openAmt);
+      const sign = d < 0 ? 1 : -1;      // the two halves lean away from the opening, like a book
+      const p = pos[i] - focus;
+      const x = openAxis === 'x' ? cx + p : cx;
+      const y = openAxis === 'x' ? cy : cy + p;
+      const off = openAxis === 'x' ? (x < -len || x > stageW + len) : (y < -len || y > stageH + len);
+      if (off) { if (!s._hidden) { s.style.visibility = 'hidden'; s._hidden = true; } continue; }
+      if (s._hidden) { s.style.visibility = ''; s._hidden = false; }
+      ensureImage(i);
+      s.style.transform = `translate3d(${(x - box.w / 2).toFixed(1)}px,${(y - box.h / 2).toFixed(1)}px,0) scale(${sc.toFixed(4)})` +
+        (rot > 0.05 ? ` perspective(${persp}px) rotate${openAxis === 'x' ? 'Y' : 'X'}(${(sign * rot).toFixed(2)}deg)` : '');
+      s.style.filter = sat < 0.999 ? `saturate(${sat.toFixed(3)})` : '';
+      s.style.opacity = '1';
+      // layering follows the brain from slice 1: slice 1 on top, then 2, 3 … everywhere.
+      // A slice leaving the centre therefore slides under the one before it (n-1 under n-2).
+      s.style.zIndex = String(n - i);
+      s.classList.toggle('near', ad < 1.5);
+      s.classList.toggle('is-current', ad < 0.5 && openAmt > 0.6);
+    }
+  }
+
+  // Click a slice in the brain: the brain glides straight from the current slice to the clicked one
+  // in one eased movement (the opening stays open). The page scroll is moved to the new slice at the
+  // start, so the scroll position and the picture agree when the glide ends.
+  const easeInOutCubic = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+  function directJump(i) {
+    i = Math.max(0, Math.min(n - 1, i));
+    if (i === active && !jumpState && Math.abs(current - i) < 0.001) return;
+    const from = current;
+    const dist = Math.abs(i - from);
+    const dur = reduceMotion ? 1 : Math.min(900, 380 + 55 * dist);
+    requested = { i, t: performance.now() };
+    jumpState = { from, to: i, t0: performance.now(), dur };
+    target = i;
+    if (pinned) {
+      goal = { i, t: performance.now() };
+      jumpTo(wrapTop() - PIN_TOP + i * step);
+    }
+    kick();
+  }
+
+  function stepJump(t) {
+    const e = Math.min(1, (t - jumpState.t0) / jumpState.dur);
+    current = jumpState.from + (jumpState.to - jumpState.from) * easeInOutCubic(e);
+    if (e >= 1) { current = target = jumpState.to; jumpState = null; }
+  }
+
+  function measureStack() {
+    const wide = stageW >= stageH * 1.05;
+    const split = cfg.stackSplit || 0.46;
+    const stackZ = wide ? { x: 0, y: 0, w: stageW * split, h: stageH } : { x: 0, y: 0, w: stageW, h: stageH * 0.42 };
+    const slotZ = wide ? { x: stageW * split, y: 0, w: stageW * (1 - split), h: stageH }
+                       : { x: 0, y: stageH * 0.42, w: stageW, h: stageH * 0.58 };
+    const w = Math.min(slotZ.w * 0.94, slotZ.h * 0.88 * aspect);
+    box = { w, h: w / aspect };
+    zones = { wide, stackZ, slotZ, slot: { x: slotZ.x + slotZ.w / 2, y: slotZ.y + slotZ.h / 2 } };
+  }
+
+  // Where slice i rests inside the pile
+  function stackPose(i) {
+    const t = n > 1 ? i / (n - 1) : 0;
+    const Z = zones.stackZ;
+    if (cfg.stack === 'tilt') {
+      const s = Math.min(Z.w * 0.86 / box.w, Z.h * (zones.wide ? 0.62 : 0.9) / box.h);
+      const top = Z.y + Z.h * (zones.wide ? 0.32 : 0.3), bottom = Z.y + Z.h * (zones.wide ? 0.80 : 0.78);
+      return { x: Z.x + Z.w * 0.5, y: top + t * (bottom - top), s, rot: 62 };
+    }
+    const s0 = Math.min(Z.w * 0.6 / box.w, Z.h * 0.56 / box.h);
+    return { x: Z.x + Z.w * (0.36 + 0.30 * t), y: Z.y + Z.h * (0.64 - 0.30 * t), s: s0 * (1 - 0.18 * t), rot: 0 };
+  }
+
+  const smooth = t => t * t * (3 - 2 * t);
+
+  function paintStack() {
+    const pullDist = zones.wide ? zones.stackZ.w * 0.42 : zones.stackZ.h * 0.38;
+    for (let i = 0; i < n; i++) {
+      const s = slides[i];
+      const ad = Math.abs(i - current);
+      const grow = ad < 1 ? smooth(1 - ad) : 0;          // 1 = sitting in the enlarged slot
+      const pull = ad <= 1 ? 1 : ad < 2 ? smooth(2 - ad) : 0;   // neighbours stay partly pulled out
+      const b = stackPose(i);
+      let x = b.x + (zones.wide ? pull * pullDist : 0);
+      let y = b.y + (zones.wide ? 0 : pull * pullDist);
+      x += (zones.slot.x - x) * grow;
+      y += (zones.slot.y - y) * grow;
+      const sc = b.s + (1 - b.s) * grow;
+      const rot = b.rot * (1 - grow);
+      s.style.transform = `translate3d(${(x - box.w / 2).toFixed(1)}px,${(y - box.h / 2).toFixed(1)}px,0) scale(${sc.toFixed(4)})` +
+        (rot > 0.05 ? ` perspective(${Math.round(box.w * 2.2)}px) rotateX(${rot.toFixed(2)}deg)` : '');
+      s.style.opacity = '1';
+      s.style.zIndex = String(n - i + Math.round(pull * 100) + Math.round(grow * 1000));
+      s.classList.toggle('near', ad < 1.5);
+      s.classList.toggle('is-current', ad < 0.5);
+      if (s._hidden) { s.style.visibility = ''; s._hidden = false; }
+      ensureImage(i);
+    }
+  }
+
   function measure() {
     stageW = stage.clientWidth;
     stageH = stage.clientHeight;
-    if (axis === 'x') {
+    if (isOpen) {
+      measureOpen();
+    } else if (isStack) {
+      measureStack();
+    } else if (axis === 'x') {
       // as large as possible while leaving room for neighbours on both sides
       let w = Math.min(stageW * 0.6, (stageH * 0.9) * aspect);
       box = { w, h: w / aspect };
@@ -124,7 +339,7 @@ window.initSlideScroller = function initSlideScroller(cfg) {
     pinned = enabled && window.innerWidth > 1000 && window.innerHeight >= 620 && !reduceMotion;
     document.body.classList.toggle('is-pinned', pinned);
     if (pinned) {
-      step = Math.round(Math.min(Math.max(window.innerHeight * 0.45, 300), 520));
+      step = Math.round(Math.min(Math.max(window.innerHeight * 0.45, 300), 520) * (cfg.stepScale || 1));
       wrap.style.height = `${window.innerHeight - PIN_TOP * 2 + (n - 1) * step}px`;
       if (hint) { hint.textContent = cfg.pinnedHint || 'Scroll to select a slide'; hint.classList.remove('sideways'); }
     } else {
@@ -149,7 +364,14 @@ window.initSlideScroller = function initSlideScroller(cfg) {
   function readTarget() {
     if (!pinned) return;     // unpinned: target is set directly by drag / buttons
     const p = (window.scrollY - (wrapTop() - PIN_TOP)) / ((n - 1) * step || 1);
-    target = Math.max(0, Math.min(1, p)) * (n - 1);
+    let u = Math.max(0, Math.min(1, p)) * (n - 1);
+    if (cfg.hold) {
+      // sticky steps: ~65% of each step holds the slice still, ~35% moves to the next one
+      const k = Math.floor(u), f = u - k;
+      const HOLD = cfg.hold / 2;           // half of the hold on each side of a slice
+      u = k + smooth01((f - HOLD) / (1 - cfg.hold));
+    }
+    target = Math.min(n - 1, u);
   }
 
   /* ---------- Render ---------- */
@@ -163,6 +385,14 @@ window.initSlideScroller = function initSlideScroller(cfg) {
 
   function paint() {
     if (!stageW) return;
+    if (isStack || isOpen) {
+      if (isOpen) paintOpen(); else paintStack();
+      panel.setProgress(n > 1 ? current / (n - 1) : 1);
+      if (cfg.onFrame) cfg.onFrame(current);
+      const idx = Math.max(0, Math.min(n - 1, Math.round(current)));
+      if (idx !== active) setActive(idx);
+      return;
+    }
     const len = axis === 'x' ? box.w : box.h;
     // centres along the axis, laid out so the visible gap between neighbours stays constant
     const centres = new Array(n);
@@ -209,6 +439,12 @@ window.initSlideScroller = function initSlideScroller(cfg) {
   function frame(t) {
     const dt = Math.min(64, t - lastT);
     lastT = t;
+    if (jumpState) {
+      stepJump(t);
+      paint();
+      requestAnimationFrame(frame);
+      return;
+    }
     readTarget();
     if (reduceMotion) current = target;
     else current += (target - current) * (1 - Math.pow(1 - 0.12, dt / 16.67));
@@ -279,7 +515,7 @@ window.initSlideScroller = function initSlideScroller(cfg) {
 
   window.addEventListener('scroll', () => { if (pinned) { kick(); scheduleSnap(); } }, { passive: true });
 
-  ticks.forEach(b => b.addEventListener('click', () => go(+b.dataset.i)));
+  ticks.forEach(b => b.addEventListener('click', () => (isOpen ? directJump : go)(+b.dataset.i)));
   if ($('trackPrev')) $('trackPrev').addEventListener('click', () => nudge(-1));
   if ($('trackNext')) $('trackNext').addEventListener('click', () => nudge(1));
 
@@ -333,7 +569,7 @@ window.initSlideScroller = function initSlideScroller(cfg) {
   // Clicking a slide selects it
   slides.forEach((s, i) => s.addEventListener('click', () => {
     if (performance.now() - lastDragEnd < 300) return;   // ignore the click that ends a drag
-    if (i !== active) go(i);
+    if (i !== active) (isOpen ? directJump : go)(i);
   }));
 
   document.addEventListener('keydown', e => {

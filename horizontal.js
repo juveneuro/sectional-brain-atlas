@@ -30,10 +30,13 @@
     titles: Array.from({ length: N }, (_, i) => `Horizontal slice ${pad(i + 1)}`),
     captions: Array.from({ length: N }, () => 'UBC Neuroanatomy image connected for this section.'),
     fallbackSvg: document.querySelector('#storyFallback svg').outerHTML,
-    axis: () => (narrow() ? 'x' : 'y'),
+    axis: () => 'x',
+    layout: 'open',         // whole brain runs top -> bottom and opens at the current slice
+    stack: 'tilt',
+    stepScale: 2,           // scrolling per slice (x the original); the animation itself is unchanged
+    hold: 0.65,             // 65% of each step holds the slice open, 35% moves on
     thumbs: Array.from({ length: N }, (_, i) =>
       `https://neuroanatomy.ca/horizontalviewer/images/horizontal_slices/h${i + 1}/h${i + 1}thumb.png`),
-    orientHost: $('orient'),
     pinnedHint: 'Scroll to cut down through the levels'
   });
 

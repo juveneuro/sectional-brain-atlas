@@ -302,6 +302,105 @@ footer a { color: var(--ink-soft); text-decoration: underline; text-decoration-c
 footer a:hover { color: var(--green); }
 footer .credit { text-transform: none; letter-spacing: 0; font-size: 12px; }
 
+/* ---------- Floating page menu (left margin, while scrolling through sections) ---------- */
+
+.side-nav {
+  position: fixed;
+  z-index: 60;
+  left: max(24px, env(safe-area-inset-left, 0px));
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  opacity: 0;
+  transform: translate(-10px, -50%);
+  pointer-events: none;
+  transition: opacity .35s var(--ease-out), transform .45s var(--ease-out);
+}
+.side-nav.show { opacity: 1; transform: translate(0, -50%); pointer-events: auto; }
+/* undo the top menu's pill styling (both are <nav>) */
+nav.side-nav {
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  flex-wrap: nowrap;
+}
+nav.side-nav a {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--muted);              /* dark grey for pages you're not on */
+  padding: 2px 0;
+  border-radius: 0;
+  background: none;
+  transition: color .25s;
+}
+nav.side-nav a:hover { color: var(--ink); }
+nav.side-nav a.active { color: var(--green); background: none; }
+.side-sep {
+  display: block;
+  width: 12px;
+  height: 2px;
+  margin: 9px 0 9px 4px;
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+.side-nav a.active + .side-sep { background: var(--green); }
+
+/* Keep a clear left margin on desktop so the menu never sits on the slices */
+@media (min-width: 1101px) {
+  body.has-side-nav .scroll-shell { margin-left: 108px; }
+}
+@media (max-width: 1100px) {
+  .side-nav { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .side-nav { transition: none; }
+}
+
+/* ---------- Bottom menu bar (narrow screens) ---------- */
+
+nav.bottom-nav { display: none; }
+@media (max-width: 1100px) {
+  nav.bottom-nav {
+    position: fixed;
+    z-index: 70;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: space-around;
+    gap: 0;
+    margin: 0;
+    padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    background: rgba(255, 255, 255, .94);
+    backdrop-filter: blur(10px);
+    flex-wrap: nowrap;
+    overflow: visible;
+  }
+  nav.bottom-nav a {
+    flex: 1;
+    text-align: center;
+    padding: 10px 4px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    background: none;
+    white-space: nowrap;
+  }
+  nav.bottom-nav a:hover { color: var(--ink); }
+  nav.bottom-nav a.active { color: var(--green); background: var(--green-tint); }
+  body.has-bottom-nav { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
+}
+
 /* ---------- "Coming soon" ---------- */
 
 .soon {

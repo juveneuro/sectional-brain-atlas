@@ -52,15 +52,17 @@
   position: absolute;
   left: 4%;
   bottom: 3%;
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: -.04em;
+  font-size: 9.8px;           /* half of the previous 19.6px */
+  font-weight: 600;
+  letter-spacing: .04em;
   line-height: 1;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
-  color: var(--muted);
-  transition: color .4s var(--ease-out);
+  color: var(--grey);         /* grey palette, current slice included */
 }
-.slide.active .slide-num { color: var(--green); }
+/* Keep the number off the section image: below it in the coronal row, beside it in the horizontal column */
+.slide-stage.open-x .slide-num { left: 50%; bottom: auto; top: 100%; transform: translate(-50%, 6px); }
+.slide-stage.open-y .slide-num { left: 100%; bottom: auto; top: 50%; transform: translate(8px, -50%); }
 
 /* Orientation thumbnail (UBC illustration with the cut line) */
 .orient {
@@ -102,6 +104,81 @@
   pointer-events: none;
   box-shadow: 0 16px 40px -16px rgba(66, 72, 75, .18);
 }
+
+/* Stack layout ("whole brain"): numbers only on the pulled-out slices, part labels only on the enlarged one */
+.slide-stage.is-stack .slide-num { transition: opacity .3s var(--ease-out), color .4s var(--ease-out); }
+.slide-stage.is-stack .slide:not(.is-current) .slide-num { opacity: 0; }  /* number on the current slice only */
+.slide-stage.is-stack .part-label { transition: opacity .3s var(--ease-out); }
+.slide-stage.is-stack .slide:not(.is-current) .part-label { opacity: 0; }
+.slide-stage.is-stack .slide { will-change: transform; }
+@media (max-width: 1000px) {
+  .slide-stage.is-stack { height: clamp(460px, 130vw, 680px); }
+}
+
+/* Open layout ("brain opens at the current slice"): same label rules as the stack */
+.slide-stage.is-open .slide-num { transition: opacity .3s var(--ease-out), color .4s var(--ease-out); }
+.slide-stage.is-open .slide:not(.is-current) .slide-num { opacity: 0; }   /* number on the current slice only */
+.slide-stage.is-open .part-label { transition: opacity .3s var(--ease-out); }
+.slide-stage.is-open .slide:not(.is-current) .part-label { opacity: 0; }
+.slide-stage.is-open .slide { will-change: transform, filter; backface-visibility: hidden; }
+@media (max-width: 1000px) {
+  .slide-stage.is-open.open-x { height: clamp(320px, 80vw, 520px); }
+  .slide-stage.is-open.open-y { height: clamp(460px, 140vw, 700px); }
+}
+
+/* "Go to" box, bottom right of the stage */
+.slide-goto {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 4px 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 8px 24px -12px rgba(66, 72, 75, .35);
+  cursor: default;
+}
+.slide-goto label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.slide-goto input {
+  width: 64px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--white);
+  text-align: center;
+  -moz-appearance: textfield;
+}
+.slide-goto input::-webkit-outer-spin-button,
+.slide-goto input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.slide-goto input:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+.slide-goto button {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--white);
+  font-size: 14px;
+  line-height: 1;
+}
+.slide-goto button:hover { background: #006D42; }
+.slide-goto.invalid input { border-color: var(--yellow); animation: goto-shake .3s; }
+@keyframes goto-shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .slide-goto.invalid input { animation: none; } }
 
 /* Pinned mode: the stage fills the sticky shell */
 .is-pinned .slide-area {
