@@ -1,7 +1,13 @@
 /* Sectional Brain Atlas · region picker
    Right-hand panel lists every region found in the plane's UBC slices (once each, in order of
-   first appearance). Selecting one highlights it on every slide that contains it, fades the rest,
-   shows a Wikimedia Commons image of the region and fills the three source cards with notes.
+   first appearance).
+   - Click a structure to switch it on or off (toggle). Several can be on at once; each gets its own
+     colour, shown as a dot in the list and on the slides. Switched-on structures move to the top
+     of the list, in the order they were switched on.
+   - The "Filter" dropdown switches on every structure of one brain system at once.
+   - "Clear" or Esc switches everything off.
+   Panel: one structure -> its Commons image and notes; a whole system -> the system's name and image;
+   several picked by hand -> "N structures selected" with the image and notes of the last one picked.
 
    Usage: window.initRegionPicker({ plane: 'coronal', prefix: 'c', scroller, base }) */
 window.initRegionPicker = function initRegionPicker({ plane, prefix, scroller, base }) {
@@ -9,8 +15,10 @@ window.initRegionPicker = function initRegionPicker({ plane, prefix, scroller, b
   const data = (window.UBC_REGIONS || {})[plane];
   const NOTES = window.REGION_NOTES || {};
   const IMAGES = window.REGION_IMAGES || {};
+  const CAT_IMAGES = window.CATEGORY_IMAGES || {};
   const list = $('regionList');
-  const search = $('regionSearch');
+  const filterSel = $('regionFilter');
+  const clearBtn = $('regionClear');
   const countEl = $('regionCount');
   const credit = $('imageCredit');
   const sourcesEl = $('regionSources');
@@ -20,29 +28,49 @@ window.initRegionPicker = function initRegionPicker({ plane, prefix, scroller, b
   const enc = encodeURIComponent;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  /* Highlight colours. UBC overlays are teal images, so each colour is a CSS filter that shifts the
+     teal to another hue; "dot" is the matching swatch for the list and the part labels. */
+  const COLORS = [
+    { name: 'teal',   dot: '#2fa9c4', filter: '' },
+    { name: 'green',  dot: '#2f9e5a', filter: 'hue-rotate(-40deg) saturate(1.3)' },
+    { name: 'pink',   dot: '#d6559f', filter: 'hue-rotate(140deg) saturate(1.9)' },
+    { name: 'orange', dot: '#e0842f', filter: 'hue-rotate(-155deg) saturate(2.2)' },
+    { name: 'purple', dot: '#8a5cd6', filter: 'hue-rotate(80deg) saturate(1.6)' },
+    { name: 'yellow', dot: '#c9a92a', filter: 'hue-rotate(-125deg) saturate(2.1)' },
+    { name: 'blue',   dot: '#3b74d6', filter: 'hue-rotate(28deg) saturate(1.4)' },
+    { name: 'red',    dot: '#d04a4a', filter: 'hue-rotate(170deg) saturate(2.1)' }
+  ];
+
   const regions = data.regions.map(r => {
     const idx = Object.keys(r.slices).map(Number).sort((a, b) => a - b);
     const parts = [...new Set(Object.values(r.slices).flat().map(e => e.part).filter(Boolean))];
     return { ...r, idx, parts };
   });
-  const range = r => r.idx.length === 1
-    ? `${prefix}${r.idx[0] + 1}`
-    : `${prefix}${r.idx[0] + 1}–${prefix}${r.idx[r.idx.length - 1] + 1}`;
+  const range = idx => idx.length === 1
+    ? `${prefix}${idx[0] + 1}`
+    : `${prefix}${idx[0] + 1}–${prefix}${idx[idx.length - 1] + 1}`;
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
   /* ---------- List ---------- */
 
   countEl.textContent = `Regions · ${regions.length}`;
   list.innerHTML = regions.map((r, i) => `
     <li><button type="button" class="region-item" data-i="${i}" aria-pressed="false">
+      <span class="region-dot" aria-hidden="true"></span>
       <span class="region-name">${esc(r.name)}</span>
-      <span class="region-range" title="${r.idx.length} section${r.idx.length > 1 ? 's' : ''}">${range(r)}</span>
+      <span class="region-range" title="${plural(r.idx.length, 'section')}">${range(r.idx)}</span>
     </button></li>`).join('');
   const buttons = [...list.querySelectorAll('.region-item')];
+  const items = buttons.map(b => b.parentElement);
 
-  search.addEventListener('input', () => {
-    const q = search.value.trim().toLowerCase();
-    buttons.forEach((b, i) => { b.parentElement.hidden = !!q && !regions[i].name.toLowerCase().includes(q); });
-  });
+  /* ---------- Filter dropdown ---------- */
+
+  const byName = new Map(regions.map((r, i) => [r.name, i]));
+  const categories = (window.REGION_CATEGORIES || [])
+    .map(c => ({ name: c.name, members: c.regions.filter(n => byName.has(n)).map(n => byName.get(n)).sort((a, b) => a - b) }))
+    .filter(c => c.members.length);
+  filterSel.innerHTML = '<option value="">Select a system…</option>' +
+    categories.map((c, ci) => `<option value="${ci}">${esc(c.name)} (${c.members.length})</option>`).join('');
 
   /* ---------- Source cards ---------- */
 
@@ -52,13 +80,18 @@ window.initRegionPicker = function initRegionPicker({ plane, prefix, scroller, b
     { key: 's', name: 'StatPearls', link: r => `https://www.ncbi.nlm.nih.gov/books/NBK430685/?term=${enc(r.name)}`, linkText: 'Search StatPearls (NCBI Bookshelf)' }
   ];
   const openState = {};
+  // r: a region, null (nothing selected) or 'category' (a whole system is selected)
   function renderSources(r) {
     sourcesEl.querySelectorAll('details').forEach(d => { openState[d.dataset.key] = d.open; });
-    const note = r && NOTES[r.name];
+    const isCat = r === 'category';
+    const note = r && !isCat && NOTES[r.name];
     sourcesEl.innerHTML = SOURCES.map(src => {
       const text = note ? note[src.key] : '';
-      const preview = r ? (text || 'No note yet for this region.') : 'Select a region to see notes.';
-      const body = r
+      const preview = isCat ? 'Pick a single structure in the list to see its notes.'
+        : r ? (text || 'No note yet for this region.') : 'Select a region to see notes.';
+      const body = isCat
+        ? 'Notes are written per structure. Click one structure in the list above to see its note and source link.'
+        : r
         ? `${text ? `<p>${esc(text)}</p>` : ''}<a href="${src.link(r)}" target="_blank" rel="noopener">${src.linkText} ↗</a>`
         : 'Choose a region from the list above. A short note and a link to the source will appear here.';
       return `<details class="source-card" data-key="${src.key}"${openState[src.key] ? ' open' : ''}>
@@ -68,51 +101,127 @@ window.initRegionPicker = function initRegionPicker({ plane, prefix, scroller, b
     }).join('');
   }
 
-  /* ---------- Selection (one at a time) ---------- */
+  function showCredit(img, fallbackText) {
+    credit.innerHTML = img
+      ? `Image: <a href="${img.page}" target="_blank" rel="noopener">${esc(img.file.replace(/_/g, ' '))}</a> · ${esc(img.artist)} · ${esc(img.license)}`
+      : fallbackText;
+    credit.hidden = false;
+  }
 
-  let selected = -1;
+  /* ---------- Selection state ---------- */
 
-  function select(i) {
-    if (i === selected) { clear(); return; }
-    selected = i;
-    const r = regions[i];
-    buttons.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
-    scroller.setHighlight({ base, slices: r.slices, name: r.name, hasParts: r.parts.length > 0 });
+  let active = [];        // switched-on structures, in the order they were switched on
+  let colorOf = new Map(); // structure index -> COLORS index
+  let catIndex = -1;      // the system picked in the dropdown (-1 once the user edits the selection)
+
+  function nextColor() {
+    const used = new Set(colorOf.values());
+    for (let k = 0; k < COLORS.length; k++) if (!used.has(k)) return k;
+    return active.length % COLORS.length;
+  }
+
+  function render() {
+    // list: switched-on structures first, each with its colour dot
+    const on = new Set(active);
+    buttons.forEach((b, i) => {
+      b.setAttribute('aria-pressed', on.has(i));
+      b.querySelector('.region-dot').style.background = on.has(i) ? COLORS[colorOf.get(i)].dot : '';
+    });
+    [...active, ...items.map((_, i) => i).filter(i => !on.has(i))].forEach(i => list.appendChild(items[i]));
+    list.scrollTop = 0;
+    clearBtn.hidden = !active.length;
+    filterSel.value = catIndex >= 0 ? String(catIndex) : '';
+
+    if (!active.length) {
+      scroller.setHighlight(null);
+      scroller.setPanelLock(false);
+      scroller.refreshPanel();
+      credit.hidden = true;
+      renderSources(null);
+      return;
+    }
+
+    // slides: merge every switched-on structure's overlays, each with its own colour and label
+    const slices = {};
+    const covered = new Set();
+    active.forEach(j => {
+      const r = regions[j], col = COLORS[colorOf.get(j)];
+      Object.entries(r.slices).forEach(([si, entries]) => {
+        covered.add(+si);
+        (slices[si] = slices[si] || []).push(...entries.map(e => ({
+          ...e, filter: col.filter, color: col.dot, label: e.part || (r.parts.length ? r.name : '')
+        })));
+      });
+    });
+    scroller.setHighlight({ base, slices, name: '', hasParts: false });
     scroller.setPanelLock(true);
 
-    const parts = r.parts.length ? ` · Parts: ${r.parts.join(', ')}` : '';
-    panel.setText(r.name, `Highlighted in ${r.idx.length} section${r.idx.length > 1 ? 's' : ''} (${range(r)})${parts}`);
+    const idx = [...covered].sort((a, b) => a - b);
+    const where = `Highlighted in ${plural(idx.length, 'section')} (${range(idx)})`;
 
-    const img = IMAGES[r.name];
-    if (img) {
-      panel.showImage(img.thumb, 'Wikimedia Commons');
-      credit.innerHTML = `Image: <a href="${img.page}" target="_blank" rel="noopener">${esc(img.file.replace(/_/g, ' '))}</a> · ${esc(img.artist)} · ${esc(img.license)}`;
-      credit.hidden = false;
-    } else {
-      scroller.refreshPanel();
-      panel.setText(r.name, `Highlighted in ${r.idx.length} section${r.idx.length > 1 ? 's' : ''} (${range(r)})${parts}`);
-      credit.innerHTML = 'No Wikimedia Commons image found for this region; showing the current section.';
-      credit.hidden = false;
+    if (active.length === 1) {                                   // one structure
+      const r = regions[active[0]];
+      const parts = r.parts.length ? ` · Parts: ${r.parts.join(', ')}` : '';
+      panel.setText(r.name, `${where}${parts}`);
+      const img = IMAGES[r.name];
+      if (img) panel.showImage(img.thumb, 'Wikimedia Commons'); else scroller.refreshPanel();
+      if (!img) panel.setText(r.name, `${where}${parts}`);
+      showCredit(img, 'No Wikimedia Commons image found for this region; showing the current section.');
+      renderSources(r);
+    } else if (catIndex >= 0) {                                  // a whole system from the dropdown
+      const cat = categories[catIndex];
+      panel.setText(`${cat.name} · ${plural(active.length, 'structure')}`, where);
+      const img = CAT_IMAGES[cat.name];
+      if (img) panel.showImage(img.thumb, 'Wikimedia Commons'); else scroller.refreshPanel();
+      showCredit(img, 'No Wikimedia Commons image found for this system; showing the current section.');
+      renderSources('category');
+    } else {                                                     // several picked by hand
+      const last = regions[active[active.length - 1]];
+      panel.setText(`${plural(active.length, 'structure')} selected`, `${where} · Notes: ${last.name}`);
+      const img = IMAGES[last.name];
+      if (img) panel.showImage(img.thumb, 'Wikimedia Commons'); else scroller.refreshPanel();
+      showCredit(img, `No Wikimedia Commons image found for ${esc(last.name)}; showing the current section.`);
+      renderSources(last);
     }
-    renderSources(r);
+  }
+
+  function toggle(i) {
+    catIndex = -1;                                   // the selection no longer equals a system
+    if (active.includes(i)) {
+      active = active.filter(j => j !== i);
+      colorOf.delete(i);
+    } else {
+      colorOf.set(i, nextColor());
+      active.push(i);
+    }
+    render();
+  }
+
+  function selectCategory(ci) {
+    catIndex = ci;
+    active = [...categories[ci].members];
+    colorOf = new Map(active.map((j, k) => [j, k % COLORS.length]));
+    render();
   }
 
   function clear() {
-    if (selected < 0) return;
-    selected = -1;
-    buttons.forEach(b => b.setAttribute('aria-pressed', 'false'));
-    scroller.setHighlight(null);
-    scroller.setPanelLock(false);
-    scroller.refreshPanel();
-    credit.hidden = true;
-    renderSources(null);
+    if (!active.length && catIndex < 0) return;
+    active = [];
+    colorOf = new Map();
+    catIndex = -1;
+    render();
   }
 
-  buttons.forEach((b, i) => b.addEventListener('click', () => select(i)));
+  buttons.forEach((b, i) => b.addEventListener('click', () => toggle(i)));
+  filterSel.addEventListener('change', () => {
+    if (filterSel.value === '') clear(); else selectCategory(+filterSel.value);
+  });
+  clearBtn.addEventListener('click', clear);
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && selected >= 0 && !e.target.closest('input')) clear();
+    if (e.key === 'Escape' && active.length && !e.target.closest('input, select')) clear();
   });
 
-  renderSources(null);
-  return { clear, select };
+  render();
+  // select(i) kept for other scripts: switch one structure on (alone)
+  return { clear, selectCategory, toggle, select: i => { active = []; colorOf = new Map(); toggle(i); } };
 };

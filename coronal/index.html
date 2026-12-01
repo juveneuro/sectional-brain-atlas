@@ -84,7 +84,7 @@
         <div class="region-picker">
           <div class="region-head">
             <span id="regionCount" class="label">Regions</span>
-            <input id="regionSearch" type="search" placeholder="Filter regions" aria-label="Filter regions" autocomplete="off">
+            <label class="filter-label" for="regionFilter">Filter</label><select id="regionFilter" aria-label="Filter by brain system"></select><button id="regionClear" class="region-clear" type="button" hidden>Clear</button>
           </div>
           <ul id="regionList" class="region-list" aria-label="Brain regions in the coronal sections"></ul>
         </div>
@@ -94,7 +94,7 @@
   </section>
 
   <footer>
-    <span>Sectional Brain Atlas v0.9 · Dr. Min-Seok Kim</span>
+    <span>Sectional Brain Atlas v1.0 · Dr. Min-Seok Kim</span>
     <span class="credit">Section images and region outlines: <a href="https://www.neuroanatomy.ca/" target="_blank" rel="noopener">UBC Neuroanatomy</a> (Krebs &amp; Fejtek), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></span>
     <a href="../about/index.html">About &amp; credits</a>
   </footer>
@@ -105,6 +105,8 @@
 <script src="../data/regions.js"></script>
 <script src="../data/region-notes.js"></script>
 <script src="../data/region-images.js"></script>
+<script src="../data/region-categories.js"></script>
+<script src="../data/category-images.js"></script>
 <script src="../regions.js"></script>
 <script src="../coronal.js"></script>
 </body>

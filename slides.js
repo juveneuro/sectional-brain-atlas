@@ -613,11 +613,13 @@ window.initSlideScroller = function initSlideScroller(cfg) {
         o.draggable = false;
         o.decoding = 'async';
         o.src = sel.base + e.src;
+        if (e.filter) o.style.filter = e.filter;   // recolours the teal overlay (per structure)
         s.insertBefore(o, s.querySelector('.slide-fallback'));
         requestAnimationFrame(() => o.classList.add('on'));
         // sub-part name ("Head", "Body" …) placed on top of where that part is painted;
         // for a region that has parts, an unnamed overlay is labelled with the region name
-        const text = e.part || (sel.hasParts ? sel.name : '');
+        // (an overlay can also carry its own label, e.g. when a whole category is selected)
+        const text = e.label !== undefined ? e.label : (e.part || (sel.hasParts ? sel.name : ''));
         if (text && !seen.has(text)) {
           seen.add(text);
           const l = document.createElement('span');
@@ -627,6 +629,7 @@ window.initSlideScroller = function initSlideScroller(cfg) {
           const f = imgScale(i);   // the image is shrunk around the slide centre, so move the label with it
           l.style.left = `${(50 + ((bx.x + bx.w / 2) * 100 - 50) * f).toFixed(2)}%`;
           l.style.top = `${(50 + (bx.y * 100 - 50) * f).toFixed(2)}%`;
+          if (e.color) { l.style.borderColor = e.color; l.style.color = e.color; }
           s.appendChild(l);
         }
       });
