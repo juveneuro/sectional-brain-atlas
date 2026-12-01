@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Horizontal plane · side-view cut + slice column, view toggle, pathway list
+   ========================================================================== */
+
+/* Segmented toggle with a sliding indicator */
+.view-toggle {
+  position: relative;
+  display: inline-flex;
+  gap: 2px;
+  margin: 0 0 16px 10px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  align-self: flex-start;
+}
+.view-toggle button {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  padding: 8px 16px;
+  color: var(--muted);
+  font-size: 12px;
+  transition: color .3s var(--ease-out);
+}
+.view-toggle button.active { color: var(--white); font-weight: 600; }
+.view-toggle .toggle-pill {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border-radius: 999px;
+  background: var(--green);
+  transition: transform .45s var(--ease-out), width .45s var(--ease-out);
+}
+
+.panel-ticks { margin-top: 6px; }
+.panel-ticks .track-ticks { height: 14px; gap: 3px; }
+
+/* View switching */
+.view-pane { transition: opacity .35s var(--ease-out), transform .45s var(--ease-out); }
+.view-pane.leaving { opacity: 0; transform: translateY(10px); }
+.view-pane[hidden] { display: none; }
+
+/* ---------- Side view + slice column ---------- */
+
+.cut-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 12px;
+}
+.is-pinned .cut-layout { flex: 1; min-height: 0; grid-template-rows: 100%; }
+.is-pinned .cut-layout .slide-stage { height: 100%; }
+.cut-layout .slide-stage { height: clamp(420px, 70vh, 640px); }
+
+.side-view {
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: radial-gradient(ellipse at 50% 45%, rgba(0, 133, 80, .07), transparent 65%);
+  min-height: 0;
+}
+.orient-large { width: min(100%, 240px); box-shadow: 0 24px 60px -30px rgba(66, 72, 75, .18); }
+
+/* ---------- Pathway view ---------- */
+
+.pathway-list { display: grid; gap: 10px; }
+.pathway-list button {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px 18px 56px;
+  color: var(--ink);
+  transition: border-color .3s, background .3s, transform .4s var(--ease-out);
+}
+.pathway-list button::before {
+  content: attr(data-num);
+  position: absolute;
+  left: 18px;
+  top: 19px;
+  font-size: 11px;
+  letter-spacing: .1em;
+  color: var(--yellow);
+  font-variant-numeric: tabular-nums;
+}
+.pathway-list button:hover { border-color: var(--line-strong); transform: translateX(4px); }
+.pathway-list button.active { border-color: var(--green); background: var(--green-tint); }
+.pathway-list button.active strong { color: var(--green); }
+.pathway-list strong { display: block; font-size: 18px; letter-spacing: -.03em; transition: color .3s; }
+.pathway-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.pathway-chips span {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 9px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Narrow screens: side view on top, slices as a swipeable row underneath */
+@media (max-width: 1000px) {
+  .cut-layout { grid-template-columns: 1fr; }
+  .side-view { padding: 4px 0; }
+  .orient-large { width: min(100%, 200px); }
+  .cut-layout .slide-stage { height: clamp(260px, 62vw, 420px); }
+}

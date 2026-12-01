@@ -1,0 +1,264 @@
+/* ==========================================================================
+   Scrollytelling shell + horizontal slide track (sagittal / coronal)
+   ========================================================================== */
+
+.scroll-shell {
+  border: 1px solid var(--line);
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 17px;
+  box-shadow: 0 40px 100px -60px rgba(66, 72, 75, .18);
+}
+
+.scroll-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 10px 16px;
+}
+.scroll-head span {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--muted);
+}
+.scroll-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.scroll-hint::before {
+  content: "";
+  width: 14px;
+  height: 22px;
+  border: 1.5px solid currentColor;
+  border-radius: 8px;
+  opacity: .7;
+  background:
+    linear-gradient(currentColor, currentColor) 50% 5px / 2px 5px no-repeat;
+  animation: wheel 1.8s var(--ease-in-out) infinite;
+}
+.scroll-hint.sideways::before {
+  width: 22px;
+  height: 14px;
+  background-position: 5px 50%;
+  background-size: 5px 2px;
+  animation-name: wheel-x;
+}
+@keyframes wheel { 0%, 100% { background-position: 50% 4px; } 50% { background-position: 50% 11px; } }
+@keyframes wheel-x { 0%, 100% { background-position: 4px 50%; } 50% { background-position: 11px 50%; } }
+
+/* ---------- Track ---------- */
+
+.track-viewport {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  cursor: grab;
+}
+.track-viewport::-webkit-scrollbar { display: none; }
+.track-viewport.dragging { cursor: grabbing; scroll-snap-type: none; }
+.track-viewport.dragging * { user-select: none; }
+
+.horizontal-track {
+  display: flex;
+  gap: 14px;
+}
+
+.h-slide {
+  --d: 0;   /* signed distance from the centred slide, set by scroll.js */
+  --a: 0;   /* absolute distance, clamped 0..1 */
+  position: relative;
+  flex: 0 0 100%;
+  min-height: 570px;
+  scroll-snap-align: start;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 30px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, .9fr);
+  gap: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(0, 133, 80, .1), transparent 45%),
+    var(--surface);
+  opacity: calc(1 - var(--a) * .6);
+  transform: scale(calc(1 - var(--a) * .06));
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  transition: border-color .5s var(--ease-out);
+}
+.h-slide.active { border-color: rgba(0, 133, 80, .45); }
+
+/* Big faint index number in the background */
+.h-slide::before {
+  content: attr(data-num);
+  position: absolute;
+  right: 22px;
+  top: -18px;
+  font-size: 180px;
+  font-weight: 800;
+  letter-spacing: -.08em;
+  line-height: 1;
+  color: rgba(0, 133, 80, .045);
+  transform: translateX(calc(var(--d) * 120px));
+  pointer-events: none;
+}
+
+.h-slide .slide-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transform: translateX(calc(var(--d) * -70px));
+  will-change: transform;
+}
+.h-slide .slide-index {
+  color: var(--yellow);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-variant-numeric: tabular-nums;
+}
+.h-slide h2 {
+  font-size: clamp(36px, 4.6vw, 68px);
+  letter-spacing: -.065em;
+  line-height: .95;
+  margin: 14px 0;
+}
+.h-slide p { max-width: 520px; color: var(--ink-soft); line-height: 1.7; font-size: 15px; margin: 0; }
+.h-slide .slide-prompt {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 22px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.h-slide .slide-prompt strong {
+  display: block;
+  color: var(--yellow);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  margin-bottom: 8px;
+}
+
+.mini-anatomy {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-md);
+  background: radial-gradient(circle at 50% 45%, rgba(0, 133, 80, .1), transparent 60%), var(--surface-2);
+  min-height: 300px;
+  overflow: hidden;
+}
+.mini-anatomy svg {
+  width: 92%;
+  height: 92%;
+  max-height: 340px;
+  transform: translateX(calc(var(--d) * 60px)) rotate(calc(var(--d) * -5deg));
+  will-change: transform;
+}
+.mini-anatomy .level-line { stroke: var(--yellow); stroke-width: 1.5; stroke-dasharray: 3 4; }
+.mini-anatomy .level-dot { fill: var(--yellow); }
+.mini-anatomy .level-label { fill: var(--yellow); font-size: 11px; letter-spacing: .12em; font-family: inherit; }
+
+/* Sources are shown in the pinned panel instead */
+.h-slide .sources { display: none; }
+
+/* ---------- Track footer: progress + ticks ---------- */
+
+.track-foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 6px 2px;
+}
+.track-ticks {
+  flex: 1;
+  display: flex;
+  gap: 4px;
+  height: 18px;
+  align-items: center;
+}
+.track-ticks button {
+  flex: 1;
+  height: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: rgba(66, 72, 75, .14);
+  position: relative;
+  transition: background .4s var(--ease-out), height .4s var(--ease-out);
+}
+.track-ticks button::after { content: ""; position: absolute; inset: -8px 0; }
+.track-ticks button:hover { background: var(--line-strong); height: 6px; }
+.track-ticks button.done { background: rgba(0, 133, 80, .45); }
+.track-ticks button.active { background: var(--green); height: 6px; box-shadow: 0 0 12px rgba(0, 133, 80, .5); }
+.track-arrows { display: flex; gap: 6px; }
+
+/* ---------- Pinned mode (desktop): vertical scroll drives the track ---------- */
+
+.pin-wrap { position: relative; }
+.is-pinned .scroll-shell {
+  position: sticky;
+  top: 16px;
+  height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+}
+.is-pinned .two-col-story {
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: 100%;
+  align-items: stretch;
+}
+.is-pinned .scrolling-area {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.is-pinned .track-viewport {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  scroll-snap-type: none;
+}
+.is-pinned .horizontal-track { height: 100%; will-change: transform; }
+.is-pinned .h-slide { min-height: 0; height: 100%; }
+.is-pinned .info-panel {
+  position: relative;
+  top: auto;
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(66, 72, 75, .3) transparent;
+}
+.is-pinned .info-image { height: clamp(150px, 32vh, 270px); }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1180px) {
+  .h-slide { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .h-slide .slide-copy { justify-content: flex-start; }
+  .mini-anatomy { min-height: 200px; }
+}
+
+@media (max-width: 800px) {
+  .scroll-shell { padding: 10px; }
+  .scroll-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .h-slide { padding: 22px; min-height: 0; }
+  .h-slide::before { font-size: 120px; }
+  .h-slide h2 { font-size: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .h-slide, .h-slide::before, .h-slide .slide-copy, .mini-anatomy svg { transform: none !important; }
+}

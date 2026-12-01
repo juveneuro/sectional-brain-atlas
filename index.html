@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NeuroPathways Lab</title>
+  <meta name="description" content="An interactive neuroanatomy atlas organised by anatomical plane.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+  <header>
+    <a class="brand" href="index.html">
+      <div class="mark">⌁</div>
+      <div><strong>NeuroPathways</strong><span>Interactive neuroanatomy atlas</span></div>
+    </a>
+    <div class="top">Home · Choose a plane</div>
+  </header>
+
+  <nav aria-label="Pages">
+    <a class="active" href="index.html" aria-current="page">Home</a>
+    <a href="sagittal/index.html">Sagittal<span class="soon">Soon</span></a>
+    <a href="coronal/index.html">Coronal</a>
+    <a href="horizontal/index.html">Horizontal</a>
+    <a href="about/index.html">About</a>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">A spatial study tool</div>
+      <h1>Every pathway<br>has a <em>place.</em></h1>
+      <p>Navigate neuroanatomy by anatomical plane, then move through a focused interactive page one level at a time.</p>
+    </div>
+    <div class="hero-note">
+      <strong>Real sections, region by region</strong>
+      <span>Coronal and horizontal planes, each with brain sections in order, a region list that highlights a structure on every section, and short study notes. Sagittal plane coming soon.</span>
+    </div>
+  </section>
+
+  <section class="cards">
+    <a class="card is-soon" href="sagittal/index.html">
+      <div class="num">01 · Medial view <span class="soon">Coming soon</span></div>
+      <h2>Sagittal plane</h2>
+      <p>Follow the cortex-to-medulla axis through the cerebral cortex, internal capsule, midbrain, pons, and medulla. In preparation.</p>
+      <svg class="card-art" viewBox="0 0 300 74" aria-hidden="true"><path class="guide" d="M0 37h300"/><path class="tract" d="M20 20c60 0 70 34 130 34s70-34 130-34"/><circle class="relay" cx="20" cy="20" r="5"/><circle class="relay" cx="150" cy="54" r="5"/><circle class="relay" cx="280" cy="20" r="5"/></svg>
+      <span class="link">See what’s planned <i>→</i></span>
+    </a>
+    <a class="card" href="coronal/index.html">
+      <div class="num">02 · Frontal view</div>
+      <h2>Coronal plane</h2>
+      <p>24 sections from front to back. Orient the hemispheres, basal ganglia, thalamus and brainstem, and highlight 55 structures across every section.</p>
+      <img class="card-art card-photo" src="https://www.neuroanatomy.ca/coronalviewer/images/coronal_slices/c14/c14brain.png" alt="" loading="lazy">
+      <span class="link">Open coronal <i>→</i></span>
+    </a>
+    <a class="card" href="horizontal/index.html">
+      <div class="num">03 · Axial view</div>
+      <h2>Horizontal plane</h2>
+      <p>20 levels from the top of the brain to the brainstem. Follow a cut line down the brain and highlight 57 structures level by level.</p>
+      <img class="card-art card-photo" src="https://www.neuroanatomy.ca/horizontalviewer/images/horizontal_slices/h8/h8brain.png" alt="" loading="lazy">
+      <span class="link">Open horizontal <i>→</i></span>
+    </a>
+  </section>
+
+  <footer>
+    <span>NeuroPathways Lab v0.7 · Dr. Min-Seok Kim</span>
+    <span class="credit">Section images: <a href="https://www.neuroanatomy.ca/" target="_blank" rel="noopener">UBC Neuroanatomy</a> (Krebs &amp; Fejtek), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></span>
+    <a href="about/index.html">About &amp; credits</a>
+  </footer>
+</main>
+<script src="common.js"></script>
+</body>
+</html>

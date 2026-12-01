@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Coronal plane · NeuroPathways Lab</title>
+  <meta name="description" content="Compare left and right through 24 coronal sections.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../layout.css">
+  <link rel="stylesheet" href="../scroll.css">
+  <link rel="stylesheet" href="../slides.css">
+  <link rel="stylesheet" href="../regions.css">
+</head>
+<body data-plane="coronal">
+<main class="app">
+  <header>
+    <a class="brand" href="../index.html">
+      <div class="mark">⌁</div>
+      <div><strong>NeuroPathways</strong><span>Interactive neuroanatomy atlas</span></div>
+    </a>
+    <div class="top">Coronal plane</div>
+  </header>
+
+  <nav aria-label="Pages">
+    <a href="../index.html">Home</a>
+    <a href="../sagittal/index.html">Sagittal<span class="soon">Soon</span></a>
+    <a class="active" href="index.html" aria-current="page">Coronal</a>
+    <a href="../horizontal/index.html">Horizontal</a>
+    <a href="../about/index.html">About</a>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Plane 02 · Frontal view</div>
+      <h1>Compare<br><em>left and right.</em></h1>
+      <p>Scroll down to move along the row of coronal slices, front to back. Each slice grows as it is selected, and the panel stays pinned beside it.</p>
+    </div>
+    <div class="hero-note">
+      <strong>Coronal atlas</strong>
+      <span>24 slices · scroll, drag, or use ← → keys.</span>
+    </div>
+  </section>
+
+  <section class="scroll-shell" aria-label="Coronal sections">
+    <div class="scroll-head">
+      <span>Frontal view · hemispheres → brainstem</span>
+      <span class="scroll-hint">Scroll to move through the slices</span>
+    </div>
+    <div class="two-col-story">
+      <div class="scrolling-area slide-area">
+        <div id="stage" class="slide-stage" aria-roledescription="carousel" aria-label="Coronal slices"></div>
+        <div class="track-foot">
+          <div id="ticks" class="track-ticks"></div>
+          <div class="track-arrows">
+            <button id="trackPrev" class="icon-btn" type="button" aria-label="Previous slice">←</button>
+            <button id="trackNext" class="icon-btn" type="button" aria-label="Next slice">→</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="info-panel" aria-live="polite">
+        <div class="info-image">
+          <div id="storyFallback" class="info-fallback">
+            <svg viewBox="0 0 320 260" aria-hidden="true"><ellipse class="outline" cx="160" cy="130" rx="120" ry="96"/><path class="guide" d="M160 35v190M42 130h236"/><path class="tract" d="M63 145c39-12 65-8 83 0 10 4 18 4 28 0 18-8 44-12 83 0"/><circle class="relay" cx="100" cy="137" r="8"/><circle class="relay" cx="160" cy="127" r="8"/><circle class="relay" cx="220" cy="137" r="8"/></svg>
+          </div>
+          <img id="storyImage" alt="UBC Neuroanatomy section image">
+          <span class="image-tag">Illustration</span>
+        </div>
+        <div id="imageCredit" class="image-credit" hidden></div>
+        <div class="panel-meta">
+          <span id="panelCount" class="panel-count"><b>01</b> / 24</span>
+          <span class="panel-count">Slice</span>
+        </div>
+        <div class="panel-progress"><span id="panelBar"></span></div>
+        <div class="panel-text">
+          <h2 id="storyTitle">Coronal slice 01</h2>
+          <div id="storyCaption" class="info-caption"></div>
+        </div>
+        <div class="region-picker">
+          <div class="region-head">
+            <span id="regionCount" class="label">Regions</span>
+            <input id="regionSearch" type="search" placeholder="Filter regions" aria-label="Filter regions" autocomplete="off">
+          </div>
+          <ul id="regionList" class="region-list" aria-label="Brain regions in the coronal sections"></ul>
+        </div>
+        <div id="regionSources" class="info-sources"></div>
+      </aside>
+    </div>
+  </section>
+
+  <footer>
+    <span>NeuroPathways Lab v0.7 · Dr. Min-Seok Kim</span>
+    <span class="credit">Section images and region outlines: <a href="https://www.neuroanatomy.ca/" target="_blank" rel="noopener">UBC Neuroanatomy</a> (Krebs &amp; Fejtek), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></span>
+    <a href="../about/index.html">About &amp; credits</a>
+  </footer>
+</main>
+<script src="../common.js"></script>
+<script src="../panel.js"></script>
+<script src="../slides.js"></script>
+<script src="../data/regions.js"></script>
+<script src="../data/region-notes.js"></script>
+<script src="../data/region-images.js"></script>
+<script src="../regions.js"></script>
+<script src="../coronal.js"></script>
+</body>
+</html>

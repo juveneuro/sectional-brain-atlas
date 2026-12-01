@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Horizontal plane · NeuroPathways Lab</title>
+  <meta name="description" content="Follow pathways down through 20 horizontal sections.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../layout.css">
+  <link rel="stylesheet" href="../scroll.css">
+  <link rel="stylesheet" href="../slides.css">
+  <link rel="stylesheet" href="../regions.css">
+  <link rel="stylesheet" href="../horizontal.css">
+</head>
+<body data-plane="horizontal">
+<main class="app">
+  <header>
+    <a class="brand" href="../index.html">
+      <div class="mark">⌁</div>
+      <div><strong>NeuroPathways</strong><span>Interactive neuroanatomy atlas</span></div>
+    </a>
+    <div class="top">Horizontal plane</div>
+  </header>
+
+  <nav aria-label="Pages">
+    <a href="../index.html">Home</a>
+    <a href="../sagittal/index.html">Sagittal<span class="soon">Soon</span></a>
+    <a href="../coronal/index.html">Coronal</a>
+    <a class="active" href="index.html" aria-current="page">Horizontal</a>
+    <a href="../about/index.html">About</a>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Plane 03 · Axial view</div>
+      <h1>Follow the<br><em>pathway down.</em></h1>
+      <p>Scroll down and the cutting line moves from the top of the brain to the brainstem. The slice at that level grows out of the stack. Pathways are one tap away.</p>
+    </div>
+    <div class="hero-note">
+      <strong>Horizontal atlas</strong>
+      <span>20 levels · sections first, pathways optional.</span>
+    </div>
+  </section>
+
+  <section class="scroll-shell" aria-label="Horizontal sections">
+    <div class="scroll-head">
+      <span>Axial view · section atlas</span>
+      <span class="scroll-hint">Scroll to cut down through the levels</span>
+    </div>
+    <div class="view-toggle" role="group" aria-label="View">
+      <button class="active" type="button" data-view="sections" aria-pressed="true">Sections</button>
+      <button type="button" data-view="pathways" aria-pressed="false">Pathways</button>
+    </div>
+    <div class="two-col-story">
+      <div class="scrolling-area slide-area">
+        <div id="sectionsPane" class="view-pane cut-layout">
+          <div class="side-view">
+            <div id="orient" class="orient orient-large"></div>
+          </div>
+          <div id="stage" class="slide-stage" aria-roledescription="carousel" aria-label="Horizontal slices"></div>
+        </div>
+        <div id="pathwaysPane" class="view-pane" hidden>
+          <div id="pathwayPicker" class="pathway-list"></div>
+        </div>
+      </div>
+
+      <aside class="info-panel" aria-live="polite">
+        <div class="info-image">
+          <div id="storyFallback" class="info-fallback">
+            <svg viewBox="0 0 320 260" aria-hidden="true"><ellipse class="outline" cx="160" cy="130" rx="120" ry="85"/><path class="tract" d="M55 145c42-14 67-8 91 0 14 5 25 5 39 0 24-8 49-14 80 0"/><circle class="relay" cx="92" cy="140" r="8"/><circle class="relay" cx="160" cy="120" r="8"/><circle class="relay" cx="228" cy="140" r="8"/></svg>
+          </div>
+          <img id="storyImage" alt="UBC Neuroanatomy section image">
+          <span class="image-tag">Illustration</span>
+        </div>
+        <div id="imageCredit" class="image-credit" hidden></div>
+        <div class="panel-meta">
+          <span id="panelCount" class="panel-count"><b>01</b> / 20</span>
+          <div class="panel-nav">
+            <button id="panelPrev" class="icon-btn" type="button" aria-label="Previous level">↑</button>
+            <button id="panelNext" class="icon-btn" type="button" aria-label="Next level">↓</button>
+          </div>
+        </div>
+        <div class="panel-progress"><span id="panelBar"></span></div>
+        <div class="panel-ticks"><div id="ticks" class="track-ticks"></div></div>
+        <div class="panel-text">
+          <h2 id="storyTitle">Horizontal slice 01</h2>
+          <div id="storyCaption" class="info-caption"></div>
+        </div>
+        <div class="region-picker">
+          <div class="region-head">
+            <span id="regionCount" class="label">Regions</span>
+            <input id="regionSearch" type="search" placeholder="Filter regions" aria-label="Filter regions" autocomplete="off">
+          </div>
+          <ul id="regionList" class="region-list" aria-label="Brain regions in the horizontal sections"></ul>
+        </div>
+        <div id="regionSources" class="info-sources"></div>
+      </aside>
+    </div>
+  </section>
+
+  <footer>
+    <span>NeuroPathways Lab v0.7 · Dr. Min-Seok Kim</span>
+    <span class="credit">Section images and region outlines: <a href="https://www.neuroanatomy.ca/" target="_blank" rel="noopener">UBC Neuroanatomy</a> (Krebs &amp; Fejtek), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></span>
+    <a href="../about/index.html">About &amp; credits</a>
+  </footer>
+</main>
+<script src="../common.js"></script>
+<script src="../panel.js"></script>
+<script src="../slides.js"></script>
+<script src="../data/regions.js"></script>
+<script src="../data/region-notes.js"></script>
+<script src="../data/region-images.js"></script>
+<script src="../regions.js"></script>
+<script src="../horizontal.js"></script>
+</body>
+</html>
