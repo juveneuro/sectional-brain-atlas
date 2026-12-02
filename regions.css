@@ -39,6 +39,37 @@
 
 /* Commons diagrams usually have their own white ground */
 .info-image.is-diagram { background: var(--white); }
+
+/* Gallery arrows (structure with several Commons images): small pill, bottom right of the image */
+.img-gallery {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 4px 14px -6px rgba(66, 72, 75, .35);
+}
+.img-gallery[hidden] { display: none; }
+.img-nav {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.img-nav:hover { background: var(--green-tint); color: var(--green); }
+.img-count { min-width: 34px; text-align: center; font-size: 11px; font-variant-numeric: tabular-nums; color: var(--muted); }
+@media (hover: none) { .img-nav { width: 34px; height: 34px; } }   /* bigger tap targets on touch screens */
 .image-credit {
   margin-top: 6px;
   font-size: 10.5px;

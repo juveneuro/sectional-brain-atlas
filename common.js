@@ -27,13 +27,15 @@
     window.addEventListener('resize', () => place(active));
   }
 
-  /* Bottom menu bar on narrow screens (CSS shows it at 1100px and below): Home + the three planes */
+  /* Bottom menu bar on narrow screens (CSS shows it at 1100px and below): the pages that are ready
+     (About and "Soon" pages stay in the top menu only, so the bar fits a phone) */
   if (nav) {
     const bar = document.createElement('nav');
     bar.className = 'bottom-nav';
     bar.setAttribute('aria-label', 'Pages');
     bar.innerHTML = [...nav.querySelectorAll('a')]
       .filter(a => !/about\//.test(a.getAttribute('href')) && !/^about/.test(a.textContent.trim().toLowerCase()))
+      .filter(a => !a.querySelector('.soon') || a.classList.contains('active'))
       .map(a => {
         const label = [...a.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
         const current = a.classList.contains('active');

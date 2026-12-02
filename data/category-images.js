@@ -6,7 +6,65 @@ window.CATEGORY_IMAGES = {
   "page": "https://commons.wikimedia.org/wiki/File:Cerebral_cortex,_side_view.svg",
   "artist": "Lorenzo Bandieri",
   "license": "CC BY-SA 3.0",
-  "article": "Cerebral cortex"
+  "article": "Cerebral cortex",
+  "gallery": [
+   {
+    "file": "Cerebral_cortex,_side_view.svg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Cerebral_cortex%2C_side_view.svg/960px-Cerebral_cortex%2C_side_view.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Cerebral_cortex,_side_view.svg",
+    "artist": "Lorenzo Bandieri",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "file": "Lateral_surface_of_cerebral_cortex_-_gyri.png",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Lateral_surface_of_cerebral_cortex_-_gyri.png/960px-Lateral_surface_of_cerebral_cortex_-_gyri.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Lateral_surface_of_cerebral_cortex_-_gyri.png",
+    "artist": "Patric Hagmann et.al.",
+    "license": "CC BY 2.5"
+   },
+   {
+    "file": "Medial_surface_of_cerebral_cortex_-_entorhinal_cortex.png",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Medial_surface_of_cerebral_cortex_-_entorhinal_cortex.png/960px-Medial_surface_of_cerebral_cortex_-_entorhinal_cortex.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Medial_surface_of_cerebral_cortex_-_entorhinal_cortex.png",
+    "artist": "Hagmann P, Cammoun L, Gigandet X, Meuli R, Honey CJ, et al.",
+    "license": "CC BY 2.5"
+   },
+   {
+    "file": "Brainmaps-macaque-hippocampus.jpg",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Brainmaps-macaque-hippocampus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Brainmaps-macaque-hippocampus.jpg",
+    "artist": "brainmaps.org",
+    "license": "CC BY 3.0"
+   },
+   {
+    "file": "Blausen_0103_Brain_Sensory&Motor.png",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Blausen_0103_Brain_Sensory%26Motor.png/960px-Blausen_0103_Brain_Sensory%26Motor.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Blausen_0103_Brain_Sensory%26Motor.png",
+    "artist": "BruceBlaus. When using this image in external sources it can be cited as: Blausen.com staff (2014). \"Medical gallery of ",
+    "license": "CC BY 3.0"
+   },
+   {
+    "file": "Human_motor_cortex.jpg",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/33/Human_motor_cortex.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Human_motor_cortex.jpg",
+    "artist": "Cortex sensorimoteur1.jpg: Pancrat derivative work: Iamozy",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "file": "Minute_structure_of_the_cerebral_cortex.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Minute_structure_of_the_cerebral_cortex.jpg/960px-Minute_structure_of_the_cerebral_cortex.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Minute_structure_of_the_cerebral_cortex.jpg",
+    "artist": "Encyclopedia Britannica",
+    "license": "Public domain"
+   },
+   {
+    "file": "Cajal_cortex_drawings.png",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Cajal_cortex_drawings.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Cajal_cortex_drawings.png",
+    "artist": "User:Looie496 created file, Santiago Ramon y Cajal created artwork",
+    "license": "Public domain"
+   }
+  ]
  },
  "Basal ganglia": {
   "file": "Cortical_surface_with_an_overlay_of_the_basal_ganglia_and_thalamus.jpg",
@@ -14,7 +72,65 @@ window.CATEGORY_IMAGES = {
   "page": "https://commons.wikimedia.org/wiki/File:Cortical_surface_with_an_overlay_of_the_basal_ganglia_and_thalamus.jpg",
   "artist": "Colder B",
   "license": "CC BY 4.0",
-  "article": "Basal ganglia"
+  "article": "Basal ganglia",
+  "gallery": [
+   {
+    "file": "Cortical_surface_with_an_overlay_of_the_basal_ganglia_and_thalamus.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Cortical_surface_with_an_overlay_of_the_basal_ganglia_and_thalamus.jpg/960px-Cortical_surface_with_an_overlay_of_the_basal_ganglia_and_thalamus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Cortical_surface_with_an_overlay_of_the_basal_ganglia_and_thalamus.jpg",
+    "artist": "Colder B",
+    "license": "CC BY 4.0"
+   },
+   {
+    "file": "Basal_ganglia_and_related_structures_(2).svg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Basal_ganglia_and_related_structures_%282%29.svg/960px-Basal_ganglia_and_related_structures_%282%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Basal_ganglia_and_related_structures_(2).svg",
+    "artist": "File:BrainCaudatePutamen.svg: User:Leevanjackson Derivative work: User:SUM1",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "file": "Constudoverbrain.gif",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Constudoverbrain_-_2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Constudoverbrain_-_2.png",
+    "artist": "The original uploader was RobinH at English Wikibooks.",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "file": "Constudoverbrain_-_2.png",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Constudoverbrain_-_2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Constudoverbrain_-_2.png",
+    "artist": "The original uploader was RobinH at English Wikibooks.",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "file": "Basal-ganglia-coronal-sections-large.png",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/33/Basal-ganglia-coronal-sections-large.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Basal-ganglia-coronal-sections-large.png",
+    "artist": "Andrew Gillies (User:Anaru)",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "file": "Anatomy_of_the_basal_ganglia.png",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Anatomy_of_the_basal_ganglia.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Anatomy_of_the_basal_ganglia.png",
+    "artist": "Lim S.-J., Fiez J. A., Holt L. L.",
+    "license": "CC BY 3.0"
+   },
+   {
+    "file": "Blausen_0076_BasalGanglia.png",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Blausen_0076_BasalGanglia.png/960px-Blausen_0076_BasalGanglia.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Blausen_0076_BasalGanglia.png",
+    "artist": "BruceBlaus. When using this image in external sources it can be cited as: Blausen.com staff (2014). \"Medical gallery of ",
+    "license": "CC BY 3.0"
+   },
+   {
+    "file": "Basal-ganglia-classic.png",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/45/Basal-ganglia-classic.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Basal-ganglia-classic.png",
+    "artist": "Created by Andrew Gillies",
+    "license": "CC BY-SA 3.0"
+   }
+  ]
  },
  "Limbic system": {
   "file": "Human_brain_inferior-medial_view_description.JPG",
@@ -22,7 +138,37 @@ window.CATEGORY_IMAGES = {
   "page": "https://commons.wikimedia.org/wiki/File:Human_brain_inferior-medial_view_description.JPG",
   "artist": "John A Beal, PhD Dep't. of Cellular Biology &amp; Anatomy, Louisiana State University Health Sciences Center Shreveport",
   "license": "CC BY 2.5",
-  "article": "Limbic lobe"
+  "article": "Limbic lobe",
+  "gallery": [
+   {
+    "file": "Human_brain_inferior-medial_view_description.JPG",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Human_brain_inferior-medial_view_description.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Human_brain_inferior-medial_view_description.JPG",
+    "artist": "John A Beal, PhD Dep't. of Cellular Biology &amp; Anatomy, Louisiana State University Health Sciences Center Shreveport",
+    "license": "CC BY 2.5"
+   },
+   {
+    "file": "Brain_lobes_-_medial_surface_with_limbic_lobe.png",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Brain_lobes_-_medial_surface_with_limbic_lobe.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Brain_lobes_-_medial_surface_with_limbic_lobe.png",
+    "artist": "Original image is by John A Beal, PhD. Dep't. of Cellular Biology &amp; Anatomy, Louisiana State University Health Scien",
+    "license": "CC BY 2.5"
+   },
+   {
+    "file": "LobesCaptsMedial1.png",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/LobesCaptsMedial1.png/960px-LobesCaptsMedial1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:LobesCaptsMedial1.png",
+    "artist": "Sebastian023",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "file": "LobesCaptsMedial2.png",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/42/LobesCaptsMedial2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:LobesCaptsMedial2.png",
+    "artist": "Sebastian023",
+    "license": "CC BY-SA 3.0"
+   }
+  ]
  },
  "Diencephalon": {
   "file": "Illu_diencephalon.jpg",
@@ -30,7 +176,44 @@ window.CATEGORY_IMAGES = {
   "page": "https://commons.wikimedia.org/wiki/File:Illu_diencephalon.jpg",
   "artist": "Unknown author",
   "license": "Public domain",
-  "article": "Diencephalon"
+  "article": "Diencephalon",
+  "gallery": [
+   {
+    "file": "Illu_diencephalon.jpg",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Illu_diencephalon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Illu_diencephalon.jpg",
+    "artist": "Unknown author",
+    "license": "Public domain"
+   },
+   {
+    "file": "EmbryonicBrain.svg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/EmbryonicBrain.svg/960px-EmbryonicBrain.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:EmbryonicBrain.svg",
+    "artist": "Nrets, vector conversion by Surachit",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "file": "Gray645.png",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/32/Gray645.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Gray645.png",
+    "artist": "Henry Vandyke Carter",
+    "license": "Public domain"
+   },
+   {
+    "file": "Anatomy_posture_and_body_mechanics_08.web.jpg",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Anatomy_posture_and_body_mechanics_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Anatomy_posture_and_body_mechanics_08.jpg",
+    "artist": "Ziv lenzner",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "file": "Anatomy_posture_and_body_mechanics_08.jpg",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Anatomy_posture_and_body_mechanics_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Anatomy_posture_and_body_mechanics_08.jpg",
+    "artist": "Ziv lenzner",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
  },
  "Ventricles & CSF": {
   "file": "Brain-ventricle-anatomy-diagram.jpg",
@@ -38,7 +221,51 @@ window.CATEGORY_IMAGES = {
   "page": "https://commons.wikimedia.org/wiki/File:Brain-ventricle-anatomy-diagram.jpg",
   "artist": "Case courtesy of Dr Matt Skalski, &lt;a href=\"https://radiopaedia.org/\"&gt;Radiopaedia.org&lt;/a&gt;. From the case &lt;",
   "license": "CC BY-SA 4.0",
-  "article": "Ventricular system"
+  "article": "Ventricular system",
+  "gallery": [
+   {
+    "file": "Brain-ventricle-anatomy-diagram.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Brain-ventricle-anatomy-diagram.jpg/960px-Brain-ventricle-anatomy-diagram.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Brain-ventricle-anatomy-diagram.jpg",
+    "artist": "Case courtesy of Dr Matt Skalski, &lt;a href=\"https://radiopaedia.org/\"&gt;Radiopaedia.org&lt;/a&gt;. From the case &lt;",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "file": "Gray734.png",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Gray734.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Gray734.png",
+    "artist": "Henry Vandyke Carter",
+    "license": "Public domain"
+   },
+   {
+    "file": "Lateral_Ventricles_-_DK_ATLAS.png",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Lateral_Ventricles_-_DK_ATLAS.png/960px-Lateral_Ventricles_-_DK_ATLAS.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Lateral_Ventricles_-_DK_ATLAS.png",
+    "artist": "RAZVAN V. MARINESCU",
+    "license": "CC BY 4.0"
+   },
+   {
+    "file": "Human_ventricular_system_-_animation.gif",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/41/Human_ventricular_system_-_animation.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Human_ventricular_system_-_animation.gif",
+    "artist": "BodyParts3D[1] by DBCLS.",
+    "license": "CC BY-SA 2.1 jp"
+   },
+   {
+    "file": "Blausen_0896_Ventricles_Brain.png",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Blausen_0896_Ventricles_Brain.png/960px-Blausen_0896_Ventricles_Brain.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Blausen_0896_Ventricles_Brain.png",
+    "artist": "BruceBlaus",
+    "license": "CC BY 3.0"
+   },
+   {
+    "file": "NPH_MRI_272_GILD.gif",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/38/NPH_MRI_272_GILD.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:NPH_MRI_272_GILD.gif",
+    "artist": "Nevit Dilmen (talk)",
+    "license": "CC BY-SA 3.0"
+   }
+  ]
  },
  "White matter": {
   "file": "Grey_matter_and_white_matter_-_very_high_mag.jpg",
@@ -46,7 +273,30 @@ window.CATEGORY_IMAGES = {
   "page": "https://commons.wikimedia.org/wiki/File:Grey_matter_and_white_matter_-_very_high_mag.jpg",
   "artist": "Nephron",
   "license": "CC BY-SA 3.0",
-  "article": "White matter"
+  "article": "White matter",
+  "gallery": [
+   {
+    "file": "Grey_matter_and_white_matter_-_very_high_mag.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Grey_matter_and_white_matter_-_very_high_mag.jpg/960px-Grey_matter_and_white_matter_-_very_high_mag.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Grey_matter_and_white_matter_-_very_high_mag.jpg",
+    "artist": "Nephron",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "file": "Human_brain_right_dissected_lateral_view_description.JPG",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Human_brain_right_dissected_lateral_view_description.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Human_brain_right_dissected_lateral_view_description.JPG",
+    "artist": "John A Beal, PhD Dep't. of Cellular Biology &amp; Anatomy, Louisiana State University Health Sciences Center Shreveport",
+    "license": "CC BY 2.5"
+   },
+   {
+    "file": "3DSlicer-KubickiJPR2007-fig6.jpg",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/b6/3DSlicer-KubickiJPR2007-fig6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:3DSlicer-KubickiJPR2007-fig6.jpg",
+    "artist": "Wenples",
+    "license": "CC BY-SA 3.0"
+   }
+  ]
  },
  "Brainstem": {
   "file": "1311_Brain_Stem.jpg",
@@ -54,7 +304,65 @@ window.CATEGORY_IMAGES = {
   "page": "https://commons.wikimedia.org/wiki/File:1311_Brain_Stem.jpg",
   "artist": "OpenStax",
   "license": "CC BY 4.0",
-  "article": "Brainstem"
+  "article": "Brainstem",
+  "gallery": [
+   {
+    "file": "1311_Brain_Stem.jpg",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/69/1311_Brain_Stem.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:1311_Brain_Stem.jpg",
+    "artist": "OpenStax",
+    "license": "CC BY 4.0"
+   },
+   {
+    "file": "Pons_-_Middle.svg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Pons_-_Middle.svg/960px-Pons_-_Middle.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Pons_-_Middle.svg",
+    "artist": "Kevin Dufendach",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "file": "Pons_-_Inferior.svg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Pons_-_Inferior.svg/960px-Pons_-_Inferior.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Pons_-_Inferior.svg",
+    "artist": "Kevin Dufendach",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "file": "Medulla_-_Rostral_level_cross_section.svg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Medulla_-_Rostral_level_cross_section.svg/960px-Medulla_-_Rostral_level_cross_section.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Medulla_-_Rostral_level_cross_section.svg",
+    "artist": "Kevin Dufendach",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "file": "Medulla_-_Middle_level_cross_section.svg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Medulla_-_Middle_level_cross_section.svg/960px-Medulla_-_Middle_level_cross_section.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Medulla_-_Middle_level_cross_section.svg",
+    "artist": "Kevin Dufendach",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "file": "Medulla_-_Inferior_level_cross_section.svg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Medulla_-_Inferior_level_cross_section.svg/960px-Medulla_-_Inferior_level_cross_section.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Medulla_-_Inferior_level_cross_section.svg",
+    "artist": "Kevin Dufendach",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "file": "Human_brain_frontal_(coronal)_section_description.JPG",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Human_brain_frontal_%28coronal%29_section_description.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Human_brain_frontal_(coronal)_section_description.JPG",
+    "artist": "John A Beal, PhD, Dep't. of Cellular Biology &amp; Anatomy, Louisiana State University Health Sciences Center – Shrevepo",
+    "license": "CC BY 2.5"
+   },
+   {
+    "file": "Human_brainstem.gif",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/83/Human_brainstem.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Human_brainstem.gif",
+    "artist": "Daniel Sabinasz",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
  },
  "Cerebellum": {
   "file": "Gehirn,_lateral_-_Lobi_+_Stammhirn_+_Cerebellum_eng.svg",
@@ -62,7 +370,65 @@ window.CATEGORY_IMAGES = {
   "page": "https://commons.wikimedia.org/wiki/File:Gehirn,_lateral_-_Lobi_%2B_Stammhirn_%2B_Cerebellum_eng.svg",
   "artist": "NEUROtiker",
   "license": "CC BY-SA 3.0",
-  "article": "Cerebellum"
+  "article": "Cerebellum",
+  "gallery": [
+   {
+    "file": "Gehirn,_lateral_-_Lobi_+_Stammhirn_+_Cerebellum_eng.svg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Gehirn%2C_lateral_-_Lobi_%2B_Stammhirn_%2B_Cerebellum_eng.svg/960px-Gehirn%2C_lateral_-_Lobi_%2B_Stammhirn_%2B_Cerebellum_eng.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Gehirn,_lateral_-_Lobi_%2B_Stammhirn_%2B_Cerebellum_eng.svg",
+    "artist": "NEUROtiker",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "file": "Cscr-featured.svg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Cscr-featured.svg/960px-Cscr-featured.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Cscr-featured.svg",
+    "artist": "Wikimedia users ClockworkSoul, CyberSkull, Optimager, White Cat, Erina, AzaToth, Pbroks13.",
+    "license": "LGPL"
+   },
+   {
+    "file": "Cerebellum.gif",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Cerebellum.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Cerebellum.gif",
+    "artist": "Images are generated by Life Science Databases(LSDB).",
+    "license": "CC BY-SA 2.1 jp"
+   },
+   {
+    "file": "Sobo_1909_653.png",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Sobo_1909_653.png/960px-Sobo_1909_653.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Sobo_1909_653.png",
+    "artist": "Dr. Johannes Sobotta",
+    "license": "Public domain"
+   },
+   {
+    "file": "CerebellumDiv.png",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/43/CerebellumDiv.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:CerebellumDiv.png",
+    "artist": "The original uploader was Nrets at English Wikipedia.",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "file": "Diagram_of_the_Microanatomy_of_Human_Cerebellar_Cortex.svg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Diagram_of_the_Microanatomy_of_Human_Cerebellar_Cortex.svg/960px-Diagram_of_the_Microanatomy_of_Human_Cerebellar_Cortex.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Diagram_of_the_Microanatomy_of_Human_Cerebellar_Cortex.svg",
+    "artist": "Source file: Nrets Svenskbygderna",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "file": "Gray706.png",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Gray706.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Gray706.png",
+    "artist": "Henry Vandyke Carter",
+    "license": "Public domain"
+   },
+   {
+    "file": "PCP4_immunohistochemistry_in_human_cerebellum.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/PCP4_immunohistochemistry_in_human_cerebellum.jpg/960px-PCP4_immunohistochemistry_in_human_cerebellum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:PCP4_immunohistochemistry_in_human_cerebellum.jpg",
+    "artist": "Herizora",
+    "license": "CC BY-SA 3.0"
+   }
+  ]
  },
  "Visual & olfactory": {
   "file": "Human_visual_pathway.svg",
@@ -70,7 +436,65 @@ window.CATEGORY_IMAGES = {
   "page": "https://commons.wikimedia.org/wiki/File:Human_visual_pathway.svg",
   "artist": "Miquel Perello Nieto",
   "license": "CC BY-SA 4.0",
-  "article": "Visual system"
+  "article": "Visual system",
+  "gallery": [
+   {
+    "file": "Human_visual_pathway.svg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Human_visual_pathway.svg/960px-Human_visual_pathway.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Human_visual_pathway.svg",
+    "artist": "Miquel Perello Nieto",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "file": "Eye-diagram_no_circles_border.svg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Eye-diagram_no_circles_border.svg/960px-Eye-diagram_no_circles_border.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Eye-diagram_no_circles_border.svg",
+    "artist": "Chabacano",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "file": "Human_eye_with_limbal_ring,_anterior_view.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Human_eye_with_limbal_ring%2C_anterior_view.jpg/960px-Human_eye_with_limbal_ring%2C_anterior_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Human_eye_with_limbal_ring,_anterior_view.jpg",
+    "artist": "Rapidreflex",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "file": "Comprehensive_List_of_Relevant_Pathways_for_the_Visual_System.png",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Comprehensive_List_of_Relevant_Pathways_for_the_Visual_System.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Comprehensive_List_of_Relevant_Pathways_for_the_Visual_System.png",
+    "artist": "XenusG",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "file": "ERP_-_optic_cabling.jpg",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/d0/ERP_-_optic_cabling.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:ERP_-_optic_cabling.jpg",
+    "artist": "Original uploader was Ratznium at en.wikipedia",
+    "license": "CC BY 2.5"
+   },
+   {
+    "file": "Schematic_diagram_of_the_human_eye_en.svg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Schematic_diagram_of_the_human_eye_en.svg/960px-Schematic_diagram_of_the_human_eye_en.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Schematic_diagram_of_the_human_eye_en.svg",
+    "artist": "Rhcastilhos. And Jmarchn.",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "file": "Cajal_Retina.jpg",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Cajal_Retina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Cajal_Retina.jpg",
+    "artist": "Unknown author",
+    "license": "Public domain"
+   },
+   {
+    "file": "1543,Vesalius'Fabrica,VisualSystem,V1.jpg",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/84/1543%2CVesalius%27Fabrica%2CVisualSystem%2CV1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:1543,Vesalius%27Fabrica,VisualSystem,V1.jpg",
+    "artist": "User Ancheta Wis on en.wikipedia",
+    "license": "Public domain"
+   }
+  ]
  },
  "Vessels": {
   "file": "Circle_of_Willis_en.svg",
@@ -78,6 +502,64 @@ window.CATEGORY_IMAGES = {
   "page": "https://commons.wikimedia.org/wiki/File:Circle_of_Willis_en.svg",
   "artist": "Rhcastilhos",
   "license": "Public domain",
-  "article": "Circle of Willis"
+  "article": "Circle of Willis",
+  "gallery": [
+   {
+    "file": "Circle_of_Willis_en.svg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Circle_of_Willis_en.svg/960px-Circle_of_Willis_en.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Circle_of_Willis_en.svg",
+    "artist": "Rhcastilhos",
+    "license": "Public domain"
+   },
+   {
+    "file": "Willis_US_124320875.jpg",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Willis_US_124320875.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Willis_US_124320875.jpg",
+    "artist": "Nevit Dilmen (talk)",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "file": "Cerebral_angiography,_arteria_vertebralis_sinister_injection.JPG",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/30/Cerebral_angiography%2C_arteria_vertebralis_sinister_injection.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Cerebral_angiography,_arteria_vertebralis_sinister_injection.JPG",
+    "artist": "Lipothymia",
+    "license": "Public domain"
+   },
+   {
+    "file": "CerebralCirculationAnteriorView.svg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/CerebralCirculationAnteriorView.svg/960px-CerebralCirculationAnteriorView.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:CerebralCirculationAnteriorView.svg",
+    "artist": "Niels Olson (talk)",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "file": "Arteries_beneath_brain_Gray_closer.jpg",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Arteries_beneath_brain_Gray_closer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Arteries_beneath_brain_Gray_closer.jpg",
+    "artist": "Wikid77",
+    "license": "Public domain"
+   },
+   {
+    "file": "Circle_of_Willis_4.jpg",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/25/Circle_of_Willis_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Circle_of_Willis_4.jpg",
+    "artist": "Anatomist90",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "file": "Circle_of_Willis_5.jpg",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/85/Circle_of_Willis_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Circle_of_Willis_5.jpg",
+    "artist": "Anatomist90",
+    "license": "CC BY-SA 3.0"
+   },
+   {
+    "file": "Sobo_1909_3_548.png",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Sobo_1909_3_548.png/960px-Sobo_1909_3_548.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Sobo_1909_3_548.png",
+    "artist": "Dr. Johannes Sobotta",
+    "license": "Public domain"
+   }
+  ]
  }
 };

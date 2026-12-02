@@ -108,6 +108,38 @@ window.initRegionPicker = function initRegionPicker({ plane, prefix, scroller, b
     credit.hidden = false;
   }
 
+  /* ---------- Image gallery: small ‹ › arrows when a structure has several Commons images ---------- */
+  const imageBox = document.querySelector('.info-image');
+  const gNav = document.createElement('div');
+  gNav.className = 'img-gallery';
+  gNav.hidden = true;
+  gNav.innerHTML = '<button type="button" class="img-nav" data-d="-1" aria-label="Previous image">‹</button>' +
+    '<span class="img-count" aria-live="polite"></span>' +
+    '<button type="button" class="img-nav" data-d="1" aria-label="Next image">›</button>';
+  if (imageBox) imageBox.appendChild(gNav);
+  let gallery = [], gIndex = 0, gKey = null;
+
+  function paintGallery() {
+    const img = gallery[gIndex];
+    panel.showImage(img.thumb, 'Wikimedia Commons');
+    showCredit(img);
+    gNav.hidden = gallery.length < 2;
+    gNav.querySelector('.img-count').textContent = `${gIndex + 1} / ${gallery.length}`;
+  }
+  // entry: a REGION_IMAGES / CATEGORY_IMAGES item (or undefined). Returns false when there is no image.
+  function showPictures(key, entry, fallbackText) {
+    if (!entry) { gallery = []; gKey = null; gNav.hidden = true; showCredit(null, fallbackText); return false; }
+    if (key !== gKey) { gallery = entry.gallery || [entry]; gIndex = 0; gKey = key; }   // same structure: keep the picture
+    paintGallery();
+    return true;
+  }
+  gNav.addEventListener('click', e => {
+    const b = e.target.closest('.img-nav');
+    if (!b || gallery.length < 2) return;
+    gIndex = (gIndex + Number(b.dataset.d) + gallery.length) % gallery.length;
+    paintGallery();
+  });
+
   /* ---------- Selection state ---------- */
 
   let active = [];        // switched-on structures, in the order they were switched on
@@ -137,6 +169,7 @@ window.initRegionPicker = function initRegionPicker({ plane, prefix, scroller, b
       scroller.setPanelLock(false);
       scroller.refreshPanel();
       credit.hidden = true;
+      gNav.hidden = true; gKey = null;
       renderSources(null);
       return;
     }
@@ -163,24 +196,20 @@ window.initRegionPicker = function initRegionPicker({ plane, prefix, scroller, b
       const r = regions[active[0]];
       const parts = r.parts.length ? ` · Parts: ${r.parts.join(', ')}` : '';
       panel.setText(r.name, `${where}${parts}`);
-      const img = IMAGES[r.name];
-      if (img) panel.showImage(img.thumb, 'Wikimedia Commons'); else scroller.refreshPanel();
-      if (!img) panel.setText(r.name, `${where}${parts}`);
-      showCredit(img, 'No Wikimedia Commons image found for this region; showing the current section.');
+      if (!showPictures('r:' + r.name, IMAGES[r.name], 'No Wikimedia Commons image found for this region; showing the current section.')) {
+        scroller.refreshPanel();
+        panel.setText(r.name, `${where}${parts}`);
+      }
       renderSources(r);
     } else if (catIndex >= 0) {                                  // a whole system from the dropdown
       const cat = categories[catIndex];
       panel.setText(`${cat.name} · ${plural(active.length, 'structure')}`, where);
-      const img = CAT_IMAGES[cat.name];
-      if (img) panel.showImage(img.thumb, 'Wikimedia Commons'); else scroller.refreshPanel();
-      showCredit(img, 'No Wikimedia Commons image found for this system; showing the current section.');
+      if (!showPictures('c:' + cat.name, CAT_IMAGES[cat.name], 'No Wikimedia Commons image found for this system; showing the current section.')) scroller.refreshPanel();
       renderSources('category');
     } else {                                                     // several picked by hand
       const last = regions[active[active.length - 1]];
       panel.setText(`${plural(active.length, 'structure')} selected`, `${where} · Notes: ${last.name}`);
-      const img = IMAGES[last.name];
-      if (img) panel.showImage(img.thumb, 'Wikimedia Commons'); else scroller.refreshPanel();
-      showCredit(img, `No Wikimedia Commons image found for ${esc(last.name)}; showing the current section.`);
+      if (!showPictures('r:' + last.name, IMAGES[last.name], `No Wikimedia Commons image found for ${esc(last.name)}; showing the current section.`)) scroller.refreshPanel();
       renderSources(last);
     }
   }
