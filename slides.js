@@ -8,6 +8,7 @@
 
    Usage: window.initSlideScroller({ count, images, titles, captions, aspect, fallbackSvg,
                                       axis: () => 'x' | 'y', onFrame(current), onActive(i) }) */
+
 window.initSlideScroller = function initSlideScroller(cfg) {
   const pad = n => String(n).padStart(2, '0');
   const $ = id => document.getElementById(id);
@@ -606,6 +607,13 @@ window.initSlideScroller = function initSlideScroller(cfg) {
       s.classList.toggle('has-region', !!entries);
       if (!entries) return;
       const seen = new Set();
+      const f = imgScale(i);   // the image is shrunk around the slide centre, so boxes and labels move with it
+      const toSlide = b => b && b.w > 0 && b.h > 0 && {
+        x0: 0.5 + (b.x - 0.5) * f, y0: 0.5 + (b.y - 0.5) * f,
+        x1: 0.5 + (b.x + b.w - 0.5) * f, y1: 0.5 + (b.y + b.h - 0.5) * f
+      };
+      const boxes = entries.map(e => toSlide(e.box)).filter(Boolean);   // every highlighted area on this slide
+      const labels = [];
       entries.forEach(e => {
         const o = document.createElement('img');
         o.className = 'ovl';
@@ -614,6 +622,10 @@ window.initSlideScroller = function initSlideScroller(cfg) {
         o.decoding = 'async';
         o.src = sel.base + e.src;
         if (e.filter) o.style.filter = e.filter;   // recolours the teal overlay (per structure)
+        // what this overlay shows, for the enlarged view's legend (zoom.js)
+        o.dataset.region = e.region || sel.name || '';
+        if (e.part) o.dataset.part = e.part;
+        if (e.color) o.dataset.color = e.color;
         s.insertBefore(o, s.querySelector('.slide-fallback'));
         requestAnimationFrame(() => o.classList.add('on'));
         // sub-part name ("Head", "Body" …) placed on top of where that part is painted;
@@ -626,13 +638,53 @@ window.initSlideScroller = function initSlideScroller(cfg) {
           l.className = 'part-label';
           l.textContent = text;
           const bx = e.box || { x: 0.35, y: 0.06, w: 0.3, h: 0 };
-          const f = imgScale(i);   // the image is shrunk around the slide centre, so move the label with it
           l.style.left = `${(50 + ((bx.x + bx.w / 2) * 100 - 50) * f).toFixed(2)}%`;
           l.style.top = `${(50 + (bx.y * 100 - 50) * f).toFixed(2)}%`;
           if (e.color) { l.style.borderColor = e.color; l.style.color = e.color; }
           s.appendChild(l);
+          if (toSlide(e.box)) labels.push({ l, box: toSlide(e.box) });
         }
       });
+      // once laid out, move each label next to its structure where it covers no highlighted area
+      // (labels may still overlap each other)
+      if (labels.length) requestAnimationFrame(() => clearOfHighlights(s, labels, boxes));
+    });
+  }
+
+  /* A label is drawn with its bottom-centre at (left, top) (CSS: translate(-50%, -100% - 6px)).
+     Try above, below, left of and right of the label's own structure, a little further out each
+     round; take the first spot that covers no highlighted box and stays on the slide, else the one
+     covering the least. Sizes are measured as fractions of the slide, so the scale does not matter. */
+  function clearOfHighlights(s, labels, boxes) {
+    const sr = s.getBoundingClientRect();
+    if (!sr.width || !sr.height) return;
+    const gy = 6 / s.offsetHeight, gx = 6 / s.offsetWidth;
+    const area = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) *
+                           Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+    labels.forEach(({ l, box: B }) => {
+      const r = l.getBoundingClientRect();
+      const w = r.width / sr.width, h = r.height / sr.height;
+      if (!w || !h) return;
+      const cx = (B.x0 + B.x1) / 2, cy = (B.y0 + B.y1) / 2;
+      const rect = (L, T) => ({ x0: L - w / 2, x1: L + w / 2, y0: T - gy - h, y1: T - gy, L, T });
+      const tries = [];
+      for (let k = 0; k < 4; k++) {
+        const d = k * 0.04;                                       // step further out each round
+        tries.push(rect(cx, B.y0 - d));                                     // above
+        tries.push(rect(cx, B.y1 + gy + h + gy + d));                       // below
+        tries.push(rect(B.x0 - gx - w / 2 - d, cy + h / 2 + gy));           // left
+        tries.push(rect(B.x1 + gx + w / 2 + d, cy + h / 2 + gy));           // right
+      }
+      let best = null, bestCost = Infinity;
+      for (const t of tries) {
+        if (t.x0 < 0 || t.x1 > 1 || t.y0 < 0 || t.y1 > 1) continue;
+        const cost = boxes.reduce((sum, b) => sum + area(t, b), 0);
+        if (cost < bestCost) { best = t; bestCost = cost; }
+        if (cost === 0) break;
+      }
+      if (!best) return;
+      l.style.left = `${(best.L * 100).toFixed(2)}%`;
+      l.style.top = `${(best.T * 100).toFixed(2)}%`;
     });
   }
 

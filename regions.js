@@ -182,7 +182,7 @@ window.initRegionPicker = function initRegionPicker({ plane, prefix, scroller, b
       Object.entries(r.slices).forEach(([si, entries]) => {
         covered.add(+si);
         (slices[si] = slices[si] || []).push(...entries.map(e => ({
-          ...e, filter: col.filter, color: col.dot, label: e.part || (r.parts.length ? r.name : '')
+          ...e, filter: col.filter, color: col.dot, region: r.name, label: e.part || (r.parts.length ? r.name : '')
         })));
       });
     });

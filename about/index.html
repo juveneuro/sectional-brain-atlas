@@ -25,7 +25,7 @@
     <a href="../index.html">Home</a>
     <a href="../coronal/index.html">Coronal</a>
     <a href="../horizontal/index.html">Horizontal</a>
-    <a href="../sagittal/index.html">Sagittal<span class="soon">Soon</span></a>
+    <a href="../sagittal/index.html">Sagittal</a>
     <a href="../pathways/index.html">Pathways<span class="soon">Soon</span></a>
     <a href="../quiz/index.html">Quiz</a>
     <a class="active" href="index.html" aria-current="page">About</a>
@@ -39,7 +39,7 @@
     </div>
     <div class="hero-note">
       <strong>Version 1.1</strong>
-      <span>Prototype · coronal and horizontal planes complete · sagittal plane in preparation · needs an internet connection.</span>
+      <span>Prototype · coronal, horizontal and sagittal planes · two image sources (UBC Neuroanatomy, Visible Korean) · needs an internet connection.</span>
     </div>
   </section>
 
@@ -55,24 +55,36 @@
     <section>
       <h2>How to use it</h2>
       <ol class="steps-list">
-        <li>Open the <a href="../coronal/index.html">coronal</a> or <a href="../horizontal/index.html">horizontal</a> plane.</li>
+        <li>Open the <a href="../coronal/index.html">coronal</a>, <a href="../horizontal/index.html">horizontal</a> or <a href="../sagittal/index.html">sagittal</a> plane. On coronal and horizontal, the switch above the sections chooses UBC Neuroanatomy or Visible Korean images; on sagittal, a switch shows the photograph or the 7T MRI.</li>
         <li>Scroll down. The sections move past one at a time and the selected section grows. You can also drag, use the arrow buttons, or press ← and →.</li>
         <li>Pick a structure from the <strong>Regions</strong> list on the right. It is highlighted on every section that contains it, and the other sections fade. Parts such as “Head” or “Body” are labelled on the highlight.</li>
         <li>Read the short notes in the Wikipedia, Radiopaedia and StatPearls cards, and follow their links for the full source.</li>
         <li>Click the region again, or press Esc, to clear the highlight.</li>
+        <li>To look closer, rest the mouse on the current section, or press and hold it on a phone. It is shown at three times its size and follows your pointer or finger.</li>
       </ol>
     </section>
 
-    <section>
+    <section id="credits">
       <h2>Credits and licences</h2>
 
       <div class="credit-card">
-        <h3>Brain sections, region outlines and orientation drawings</h3>
+        <h3>UBC Neuroanatomy: brain sections, region outlines and orientation drawings</h3>
         <p>From the <a href="https://www.neuroanatomy.ca/" target="_blank" rel="noopener">UBC Neuroanatomy</a> coronal and horizontal viewers, created by Dr. Claudia Krebs and Monika Fejtek, University of British Columbia, as open educational resources.</p>
         <p>Changes made here: the images are shown in a new layout, sub-regions are grouped under their parent structure (for example “Caudate Nucleus – Head”), and a few spelling variants are merged. The images themselves are loaded from neuroanatomy.ca and are not altered.</p>
         <div class="meta">
           <span class="tag">CC BY-NC-SA 4.0</span>
           <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Licence terms</a>
+          <span>Used here for non-commercial teaching.</span>
+        </div>
+      </div>
+
+      <div class="credit-card">
+        <h3>Visible Korean: sagittal plane, 7T MRI, and the Visible Korean option on coronal and horizontal</h3>
+        <p>From the Visible Korean male head dataset: Kim, C. Y. &amp; Park, J. S. (2026), Zenodo, <a href="https://doi.org/10.5281/zenodo.22759852" target="_blank" rel="noopener">doi:10.5281/zenodo.22759852</a>. It contains serial sectioned photographs of a cadaver head, segmented images, 3D surface models of each structure, and a 7T MRI of the same head.</p>
+        <p>Changes made here: the photographic volume is resliced into sagittal, coronal and horizontal sections, and cropped and resized for the web. Structure outlines are cut from the dataset’s 3D surface models, and a few model names have their spelling corrected (for example “Middle cerebral artery”). The 7T MRI is aligned to the photographs and resliced along the same sagittal planes. Captions listing the structures on each section are generated from those outlines.</p>
+        <div class="meta">
+          <span class="tag">CC BY-NC 4.0</span>
+          <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">Licence terms</a>
           <span>Used here for non-commercial teaching.</span>
         </div>
       </div>
@@ -98,7 +110,7 @@
 
   <footer>
     <span>Sectional Brain Atlas v1.1 · Dr. Min-Seok Kim</span>
-    <span class="credit">Section images: <a href="https://www.neuroanatomy.ca/" target="_blank" rel="noopener">UBC Neuroanatomy</a> (Krebs &amp; Fejtek), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></span>
+    <span class="credit">Section images: <a href="https://www.neuroanatomy.ca/" target="_blank" rel="noopener">UBC Neuroanatomy</a> (Krebs &amp; Fejtek), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · Visible Korean male head dataset, Kim &amp; Park (2026), <a href="https://doi.org/10.5281/zenodo.22759852" target="_blank" rel="noopener">doi:10.5281/zenodo.22759852</a>, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></span>
     <a href="index.html">About &amp; credits</a>
   </footer>
 </main>
