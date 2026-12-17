@@ -22,9 +22,9 @@
       aspect: 800 / 600,
       images: Array.from({ length: N }, (_, i) => `${BASE}c${i + 1}/c${i + 1}brain.png`),
       thumbs: Array.from({ length: N }, (_, i) =>
-        `https://neuroanatomy.ca/coronalviewer/images/coronal_slices/c${i + 1}/c${i + 1}thumb.png`),
+        `https://www.neuroanatomy.ca/coronalviewer/images/coronal_slices/c${i + 1}/c${i + 1}thumb.png`),
       titles: Array.from({ length: N }, (_, i) => `Coronal slice ${pad(i + 1)}`),
-      captions: Array.from({ length: N }, () => 'UBC Neuroanatomy image connected for this section.')
+      captions: Array.from({ length: N }, () => '')   // no section notes yet; the caption line is hidden
     }));
     // Region list in the right panel; a selected region is highlighted on every slice that has it
     window.initRegionPicker({ plane: 'coronal', prefix: 'c', scroller, base: BASE });

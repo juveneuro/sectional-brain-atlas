@@ -26,11 +26,11 @@
       aspect: 800 / 700,
       images: Array.from({ length: N }, (_, i) => `${BASE}h${i + 1}/h${i + 1}brain.png`),
       titles: Array.from({ length: N }, (_, i) => `Horizontal slice ${pad(i + 1)}`),
-      captions: Array.from({ length: N }, () => 'UBC Neuroanatomy image connected for this section.'),
+      captions: Array.from({ length: N }, () => ''),   // no section notes yet; the caption line is hidden
       // UBC photographed the lower levels closer up; shrink h15-h20 to roughly match the rest
       imageScale: Array.from({ length: N }, (_, i) => (i >= 14 ? 0.5 : 1)),
       thumbs: Array.from({ length: N }, (_, i) =>
-        `https://neuroanatomy.ca/horizontalviewer/images/horizontal_slices/h${i + 1}/h${i + 1}thumb.png`)
+        `https://www.neuroanatomy.ca/horizontalviewer/images/horizontal_slices/h${i + 1}/h${i + 1}thumb.png`)
     }));
     // Region list in the right panel; a selected region is highlighted on every slice that has it
     window.initRegionPicker({ plane: 'horizontal', prefix: 'h', scroller, base: BASE });

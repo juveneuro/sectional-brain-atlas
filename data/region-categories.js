@@ -4,7 +4,7 @@
 window.REGION_CATEGORIES = [
   { name: 'Cortex', wiki: 'Cerebral cortex', regions: [
     'Orbitofrontal Cortex', 'Insula', 'Precentral Gyrus', 'Postcentral Gyrus', 'Central Sulcus',
-    'Lateral Fissure', 'Calcarine Fissure', 'Sagittal Fissure', 'Temporal Lobes', 'Cingulate Gyrus', 'Uncus'] },
+    'Lateral Fissure', 'Calcarine Fissure', 'Longitudinal Fissure', 'Temporal Lobes', 'Cingulate Gyrus', 'Uncus'] },
   { name: 'Basal ganglia', wiki: 'Basal ganglia', regions: [
     'Caudate Nucleus', 'Putamen', 'Globus Pallidus', 'Nucleus Accumbens', 'Claustrum',
     'Subthalamic Nucleus', 'Substantia Nigra'] },
@@ -23,7 +23,7 @@ window.REGION_CATEGORIES = [
   { name: 'Brainstem', wiki: 'Brainstem', regions: [
     'Crus Cerebri', 'Cerebral Peduncles', 'Red Nucleus', 'Substantia Nigra', 'Superior Colliculus',
     'Inferior Colliculus', 'Interpeduncular Fossa', 'Pons', 'Basilar Pons', 'Medulla', 'Pyramids',
-    'Nucleus Coeruleus'] },
+    'Locus Coeruleus'] },
   { name: 'Cerebellum', wiki: 'Cerebellum', regions: [
     'Cerebellum', 'Vermis', 'Cerebellar Tonsil', 'Dentate Nucleus', 'Superior Cerebellar Peduncle',
     'Middle Cerebellar Peduncle', 'Inferior Cerebellar Peduncle'] },

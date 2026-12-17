@@ -5,17 +5,24 @@ This folder contains the current static website prototype.
 
 Open locally:
 - Double-click index.html. All links point to real files, so the site works without a server.
-  An internet connection is still needed for the UBC and Wikimedia images.
+  An internet connection is still needed for the UBC and Wikimedia images (the Visible Korean images are in this folder).
 - Or serve it: open a terminal here, run  python -m http.server 8000 , visit http://localhost:8000
 
-Pages (menu order: Home, Coronal, Horizontal, Sagittal, About):
+Pages (menu order: Home, Coronal, Horizontal, Sagittal, Pathways, Quiz, About):
 - index.html       Home
 - coronal/         Plane 01. The 24 UBC slices form a "whole brain" running left -> right that opens at
                    the current slice. Orientation inset (c{n}thumb.png) in the top-left corner.
+                   A switch above the sections chooses UBC Neuroanatomy or Visible Korean images.
 - horizontal/      Plane 02. The 20 UBC slices form a "whole brain" running top -> bottom (h1 = top,
-                   h20 = brainstem) that opens at the current slice. Orientation inset; pathway toggle.
-- sagittal/        Plane 03. "Coming soon" page (no labelled sagittal sections yet)
-- about/           About & credits: author, purpose, how to use, UBC (CC BY-NC-SA 4.0) and Wikimedia credits
+                   h20 = brainstem) that opens at the current slice. Orientation inset; UBC / Visible Korean switch.
+- sagittal/        Plane 03. 24 sections from the midline to the right through the Visible Korean male head,
+                   102 outlined structures, Photo / 7T MRI switch, superior-view inset.
+                   sagittal.js page setup; data/ (vk-meta.js, vk-regions.js, vk-categories.js); img/ (photos, MRI, outlines)
+- pathways/        "Coming soon" page
+- quiz/            Structure-naming quiz in three levels (quiz.js, quiz.css, data/quiz-pool.js)
+- about/           About & credits: author, purpose, how to use, UBC (CC BY-NC-SA 4.0), Visible Korean
+                   (CC BY-NC 4.0) and Wikimedia credits
+- vk/              Visible Korean images and outlines for the coronal and horizontal planes (vk/<plane>/img, vk/<plane>/data)
 
 Main files:
 - styles.css       Shared tokens, header/nav, hero, cards, entrance animation, reduced-motion rules
@@ -30,8 +37,12 @@ Main files:
                    whole brain that opens at the current slice). Pinning, easing, sticky scroll steps,
                    click / tick / "Go to" glide, drag, keys, region highlight hooks
 - coronal.js       Coronal page setup (layout 'open', axis left -> right)
+- source-switch.js UBC / Visible Korean switch on coronal and horizontal (?src=ubc|vk in the address keeps the choice)
+- switch.css       Segmented switches and the image-credit line under each viewer
+- zoom.js / zoom.css  Enlarge on hover (mouse) or press-and-hold (touch): the section at 2x, with the
+                   highlighted structures listed in a white block underneath
 - horizontal.js    Horizontal page setup (layout 'open', axis top -> bottom) and pathway toggle
-- scroll.js        Former sagittal text-slide track (not loaded now; kept for when sagittal images exist)
+- scroll.js        Former sagittal text-slide track (not loaded by any page)
 - regions.js       Region picker: list in the right panel, one-at-a-time highlight on every slice,
                    Wikimedia Commons image + credit, Wikipedia / Radiopaedia / StatPearls notes
 - regions.css      Region list, overlay fade-in, faded slices, part labels
@@ -48,10 +59,11 @@ Region highlights:
   highlight carries its part name ("Head", "Body" ...).
 - Click a region to highlight it on every slice that contains it; slices without it fade.
   Click it again, or press Esc, to clear.
-- Rebuild the data (needs Node 18+ and internet), from the folder above site/:
-    node tools/build-regions.js     UBC region lists and part positions
-    node tools/build-images.js      Wikimedia Commons images and credits
-  Edit site/data/region-notes.js by hand to change the notes or the Wikipedia article used.
+- The scripts that first generated data/regions.js and data/*-images.js are not in this repository.
+  Edit the data files in data/ by hand; keep a structure's name identical in every data file
+  (regions, notes, images, categories, quiz pool), because the name is the key that links them.
+- The Visible Korean images, outlines and MRI were built with Python scripts kept outside this
+  repository; the built files in vk/ and sagittal/ are the ones the site uses.
 
 How the scroll motion works ("open" layout):
 - Desktop (wider than 1000px, at least 620px tall): the section block pins to the screen and page
@@ -66,10 +78,11 @@ How the scroll motion works ("open" layout):
   slides.js OPEN -> tilt, sStack / sNear (sizes), satStack / satNear (saturation), nearToStack;
   measureOpen -> current-slice size (40% of the stage).
 
-Unused legacy files: plane.js and vertical.js are not loaded by any page.
+Unused legacy files: plane.js, vertical.js and scroll.js are not loaded by any page.
 
 Image sources:
-UBC Neuroanatomy image and overlay URLs are connected in coronal.js, horizontal.js and data/regions.js.
+UBC Neuroanatomy image and overlay URLs (https://www.neuroanatomy.ca/...) are connected in coronal.js, horizontal.js and data/regions.js.
+Visible Korean: Kim, C. Y. & Park, J. S. (2026), Zenodo, doi:10.5281/zenodo.22759852, CC BY-NC 4.0.
 Review the UBC Neuroanatomy licensing and attribution requirements before redistribution or publication.
 Wikimedia Commons images are shown with their file name, author and licence under the panel image;
 keep that credit line if you reuse them.

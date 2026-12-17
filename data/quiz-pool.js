@@ -5,7 +5,7 @@
    answer + wrong option in one question (e.g. "Cerebellum" would also be right when the Vermis is shown). */
 window.QUIZ_POOL = {
   easy: [
-    'Orbitofrontal Cortex', 'Sagittal Fissure', 'Lateral Fissure', 'Central Sulcus', 'Precentral Gyrus',
+    'Orbitofrontal Cortex', 'Longitudinal Fissure', 'Lateral Fissure', 'Central Sulcus', 'Precentral Gyrus',
     'Postcentral Gyrus', 'Cingulate Gyrus', 'Insula', 'Temporal Lobes', 'Calcarine Fissure',
     'Corpus Callosum', 'Lateral Ventricles', 'Thalamus', 'Cerebellum', 'Pons', 'Medulla'
   ],
@@ -22,7 +22,7 @@ window.QUIZ_POOL = {
     'Posterior Commissure', 'Interventricular Foramen', 'Infundibulum', 'Pineal Gland', 'Interpeduncular Fossa',
     'Superior Colliculus', 'Inferior Colliculus', 'Superior Cerebellar Peduncle', 'Middle Cerebellar Peduncle',
     'Inferior Cerebellar Peduncle', 'Cerebellar Tonsil', 'Dentate Nucleus', 'Medial Lemniscus',
-    'Nucleus Coeruleus', 'Pyramids', 'Corticospinal Fibers', 'Optic Radiations', 'Olfactory Tract',
+    'Locus Coeruleus', 'Pyramids', 'Corticospinal Fibers', 'Optic Radiations', 'Olfactory Tract',
     'Posterior Communicating Artery', 'Posterior Cerebral Artery', 'Internal Carotid Artery', 'Basilar Artery'
   ],
   confusable: [
