@@ -78,6 +78,7 @@ window.createInfoPanel = function createInfoPanel({ total, onPrev, onNext }) {
     textTimer = setTimeout(() => {
       titleEl.textContent = title;
       captionEl.textContent = caption;
+      captionEl.hidden = !caption;          // no caption for this section: hide the line
       text.classList.remove('swap');
     }, 180);
   }

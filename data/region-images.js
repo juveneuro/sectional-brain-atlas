@@ -59,7 +59,7 @@ window.REGION_IMAGES = {
    }
   ]
  },
- "Sagittal Fissure": {
+ "Longitudinal Fissure": {
   "file": "Human_brain_longitudinal_fissure.png",
   "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/04/Human_brain_longitudinal_fissure.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
   "page": "https://commons.wikimedia.org/wiki/File:Human_brain_longitudinal_fissure.png",
@@ -3711,7 +3711,7 @@ window.REGION_IMAGES = {
    }
   ]
  },
- "Nucleus Coeruleus": {
+ "Locus Coeruleus": {
   "file": "Locus-coeruleus.gif",
   "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Locus-coeruleus.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
   "page": "https://commons.wikimedia.org/wiki/File:Locus-coeruleus.gif",
