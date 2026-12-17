@@ -612,9 +612,10 @@ window.initSlideScroller = function initSlideScroller(cfg) {
         x0: 0.5 + (b.x - 0.5) * f, y0: 0.5 + (b.y - 0.5) * f,
         x1: 0.5 + (b.x + b.w - 0.5) * f, y1: 0.5 + (b.y + b.h - 0.5) * f
       };
-      const boxes = entries.map(e => toSlide(e.box)).filter(Boolean);   // every highlighted area on this slide
+      const boxes = entries.filter(e => !e.labelOnly).map(e => toSlide(e.box)).filter(Boolean);   // every highlighted area on this slide
       const labels = [];
       entries.forEach(e => {
+        if (e.labelOnly) { addLabel(e, e.label, ''); return; }
         const o = document.createElement('img');
         o.className = 'ovl';
         o.alt = '';
@@ -632,10 +633,15 @@ window.initSlideScroller = function initSlideScroller(cfg) {
         // for a region that has parts, an unnamed overlay is labelled with the region name
         // (an overlay can also carry its own label, e.g. when a whole category is selected)
         const text = e.label !== undefined ? e.label : (e.part || (sel.hasParts ? sel.name : ''));
-        if (text && !seen.has(text)) {
-          seen.add(text);
+        addLabel(e, text, e.labelKind === 'part' ? ' is-part' : '');
+      });
+      // a label on top of a painted area; the same text for the same structure only once per slide
+      function addLabel(e, text, extraClass) {
+        const key = (e.region || '') + '|' + text;
+        if (text && !seen.has(key)) {
+          seen.add(key);
           const l = document.createElement('span');
-          l.className = 'part-label';
+          l.className = 'part-label' + extraClass;
           l.textContent = text;
           const bx = e.box || { x: 0.35, y: 0.06, w: 0.3, h: 0 };
           l.style.left = `${(50 + ((bx.x + bx.w / 2) * 100 - 50) * f).toFixed(2)}%`;
@@ -644,23 +650,24 @@ window.initSlideScroller = function initSlideScroller(cfg) {
           s.appendChild(l);
           if (toSlide(e.box)) labels.push({ l, box: toSlide(e.box) });
         }
-      });
+      }
       // once laid out, move each label next to its structure where it covers no highlighted area
-      // (labels may still overlap each other)
+      // and clear of the labels placed before it
       if (labels.length) requestAnimationFrame(() => clearOfHighlights(s, labels, boxes));
     });
   }
 
   /* A label is drawn with its bottom-centre at (left, top) (CSS: translate(-50%, -100% - 6px)).
      Try above, below, left of and right of the label's own structure, a little further out each
-     round; take the first spot that covers no highlighted box and stays on the slide, else the one
-     covering the least. Sizes are measured as fractions of the slide, so the scale does not matter. */
+     round; take the first spot that covers no highlighted box and no label already placed and stays
+     on the slide, else the one covering the least. Sizes are measured as fractions of the slide, so the scale does not matter. */
   function clearOfHighlights(s, labels, boxes) {
     const sr = s.getBoundingClientRect();
     if (!sr.width || !sr.height) return;
     const gy = 6 / s.offsetHeight, gx = 6 / s.offsetWidth;
     const area = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) *
                            Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+    const placed = [];   // labels already moved, so later ones keep clear of them
     labels.forEach(({ l, box: B }) => {
       const r = l.getBoundingClientRect();
       const w = r.width / sr.width, h = r.height / sr.height;
@@ -678,11 +685,12 @@ window.initSlideScroller = function initSlideScroller(cfg) {
       let best = null, bestCost = Infinity;
       for (const t of tries) {
         if (t.x0 < 0 || t.x1 > 1 || t.y0 < 0 || t.y1 > 1) continue;
-        const cost = boxes.reduce((sum, b) => sum + area(t, b), 0);
+        const cost = boxes.reduce((sum, b) => sum + area(t, b), 0) + placed.reduce((sum, b) => sum + 4 * area(t, b), 0);
         if (cost < bestCost) { best = t; bestCost = cost; }
         if (cost === 0) break;
       }
       if (!best) return;
+      placed.push(best);
       l.style.left = `${(best.L * 100).toFixed(2)}%`;
       l.style.top = `${(best.T * 100).toFixed(2)}%`;
     });

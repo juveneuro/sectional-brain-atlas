@@ -36,6 +36,13 @@
   pointer-events: none;
   box-shadow: 0 4px 12px -4px rgba(66, 72, 75, .35);
 }
+/* A named part of a structure ("Body", "Anterior Horn" …): smaller than the structure's own name */
+.part-label.is-part {
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 500;
+  border-style: dashed;
+}
 
 /* Commons diagrams usually have their own white ground */
 .info-image.is-diagram { background: var(--white); }
@@ -132,6 +139,40 @@
   cursor: pointer;
 }
 .region-head select:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+
+/* "Order: Slices | A–Z" toggle for the region list (placed after the filter, so "Filter" and its
+   dropdown stay together when the header wraps) */
+.region-order {
+  order: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+}
+.region-order .order-label {
+  padding: 0 6px 0 8px;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+.region-order button {
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  padding: 3px 9px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.region-order button:hover { color: var(--green); }
+.region-order button[aria-pressed="true"] { background: var(--green-tint); color: var(--green); font-weight: 600; }
+.region-order button:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
 
 .region-list {
   list-style: none;

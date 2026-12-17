@@ -6,6 +6,8 @@
      of the list, in the order they were switched on.
    - The "Filter" dropdown switches on every structure of one brain system at once.
    - "Clear" or Esc switches everything off.
+   - "Order: Slices | A–Z" sorts the list by first appearance in the slices (default) or by name
+     (a leading cranial-nerve numeral such as "(II)" is ignored). The choice is kept on this device.
    Panel: one structure -> its Commons image and notes; a whole system -> the system's name and image;
    several picked by hand -> "N structures selected" with the image and notes of the last one picked.
 
@@ -62,6 +64,34 @@ window.initRegionPicker = function initRegionPicker({ plane, prefix, scroller, b
     </button></li>`).join('');
   const buttons = [...list.querySelectorAll('.region-item')];
   const items = buttons.map(b => b.parentElement);
+
+  /* ---------- Order toggle: Slices (first appearance) | A–Z ---------- */
+
+  const ORDER_KEY = 'atlas-region-order';
+  const DIRECTION = { coronal: 'front → back', horizontal: 'top → bottom', sagittal: 'midline → lateral' };
+  const sortKey = n => n.replace(/^\([IVX]+\)\s*/, '');
+  const alphaOrder = regions.map((_, i) => i)
+    .sort((a, b) => sortKey(regions[a].name).localeCompare(sortKey(regions[b].name), 'en', { sensitivity: 'base', numeric: true }));
+  // first appearance (some data files, e.g. sagittal, list structures alphabetically; ties keep the file order)
+  const sliceOrder = regions.map((_, i) => i).sort((a, b) => regions[a].idx[0] - regions[b].idx[0] || a - b);
+  let order = 'slices';
+  try { if (localStorage.getItem(ORDER_KEY) === 'az') order = 'az'; } catch (e) { /* private mode */ }
+  const orderBox = document.createElement('div');
+  orderBox.className = 'region-order';
+  orderBox.setAttribute('role', 'group');
+  orderBox.setAttribute('aria-label', 'List order');
+  orderBox.innerHTML = '<span class="order-label">Order</span>' +
+    `<button type="button" data-order="slices" title="In order of first appearance (${DIRECTION[plane] || 'through the slices'})">Slices</button>` +
+    '<button type="button" data-order="az" title="Alphabetical">A–Z</button>';
+  countEl.insertAdjacentElement('afterend', orderBox);
+  const orderBtns = [...orderBox.querySelectorAll('button')];
+  orderBox.addEventListener('click', e => {
+    const b = e.target.closest('[data-order]');
+    if (!b || b.dataset.order === order) return;
+    order = b.dataset.order;
+    try { localStorage.setItem(ORDER_KEY, order); } catch (err) { /* ignore */ }
+    render();
+  });
 
   /* ---------- Filter dropdown ---------- */
 
@@ -159,7 +189,9 @@ window.initRegionPicker = function initRegionPicker({ plane, prefix, scroller, b
       b.setAttribute('aria-pressed', on.has(i));
       b.querySelector('.region-dot').style.background = on.has(i) ? COLORS[colorOf.get(i)].dot : '';
     });
-    [...active, ...items.map((_, i) => i).filter(i => !on.has(i))].forEach(i => list.appendChild(items[i]));
+    orderBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.order === order)));
+    const rest = order === 'az' ? alphaOrder : sliceOrder;
+    [...active, ...rest.filter(i => !on.has(i))].forEach(i => list.appendChild(items[i]));
     list.scrollTop = 0;
     clearBtn.hidden = !active.length;
     filterSel.value = catIndex >= 0 ? String(catIndex) : '';
@@ -177,13 +209,27 @@ window.initRegionPicker = function initRegionPicker({ plane, prefix, scroller, b
     // slides: merge every switched-on structure's overlays, each with its own colour and label
     const slices = {};
     const covered = new Set();
+    // labels, the same in every plane and source: each structure is named once per slide (at the
+    // middle of all its painted areas there), and each named part ("Body", "Anterior Horn" …) gets a
+    // smaller label of its own
+    const union = bs => {
+      const b = bs.filter(Boolean);
+      if (!b.length) return undefined;
+      const x0 = Math.min(...b.map(q => q.x)), y0 = Math.min(...b.map(q => q.y));
+      const x1 = Math.max(...b.map(q => q.x + q.w)), y1 = Math.max(...b.map(q => q.y + q.h));
+      return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+    };
     active.forEach(j => {
       const r = regions[j], col = COLORS[colorOf.get(j)];
       Object.entries(r.slices).forEach(([si, entries]) => {
         covered.add(+si);
-        (slices[si] = slices[si] || []).push(...entries.map(e => ({
-          ...e, filter: col.filter, color: col.dot, region: r.name, label: e.part || (r.parts.length ? r.name : '')
+        const named = entries.some(e => e.part);
+        const out = slices[si] = slices[si] || [];
+        out.push(...entries.map(e => ({
+          ...e, filter: col.filter, color: col.dot, region: r.name,
+          label: named ? (e.part || '') : '', labelKind: 'part'
         })));
+        out.push({ labelOnly: true, box: union(entries.map(e => e.box)), color: col.dot, region: r.name, label: r.name });
       });
     });
     scroller.setHighlight({ base, slices, name: '', hasParts: false });
